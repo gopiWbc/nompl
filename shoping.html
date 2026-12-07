@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Online | Nataraj Oil Mills Pvt. Ltd.</title>
+    <meta name="description" content="Shop for Nataraj Oil Mills products online">
+    <meta name="keywords"
+        content="Nataraj Oil Mills, Anjali Oil, Anjali Groundnut Oil, Anjali Sesame Oil, Sunflower Oil, Nataraj Oil Mills Pvt. Ltd., Shop Online">
+    <meta name="author" content="Nataraj Oil Mills">
+    <meta property="og:title" content="Shop Online | Nataraj Oil Mills Pvt. Ltd.">
+    <meta property="og:description" content="Shop for Nataraj Oil Mills products online">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="https://nompl.com/shoping.html">
+    <link rel="shortcut icon" href="./assets/img/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+
+    <!-- Scripts & Stylesheets -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="tailwind-config.js"></script>
+
+    <style>
+        .mono-hero {
+            background-image:
+                linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(0deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(180deg, #030303 0%, #111111 100%);
+            background-size: 60px 60px, 60px 60px, 100% 100%;
+            animation: gridDrift 20s linear infinite;
+        }
+
+        .hero-sweep {
+            background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.06) 46%, transparent 58%);
+            animation: heroSweep 12s ease-in-out infinite;
+        }
+
+        .hero-visual-card {
+            animation: panelFloat 7s ease-in-out infinite
+        }
+
+        .hero-product {
+            animation: productFloat 5.8s ease-in-out infinite
+        }
+
+        .hero-product-secondary {
+            animation-delay: -1.8s
+        }
+
+        .hero-product-third {
+            animation-delay: -3.2s
+        }
+
+        .store-pill {
+            animation: pillRise .8s ease forwards;
+            opacity: 0
+        }
+
+        .store-pill:nth-child(2) {
+            animation-delay: .18s
+        }
+
+        .store-pill:nth-child(3) {
+            animation-delay: .36s
+        }
+
+        .store-pill:nth-child(4) {
+            animation-delay: .54s
+        }
+
+        @keyframes gridDrift {
+            from {
+                background-position: 0 0, 0 0, 0 0;
+            }
+
+            to {
+                background-position: 60px 60px, -60px 60px, 0 0;
+            }
+        }
+
+        @keyframes heroSweep {
+
+            0%,
+            42% {
+                transform: translateX(-70%);
+                opacity: 0;
+            }
+
+            56% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateX(70%);
+                opacity: 0;
+            }
+        }
+
+        @keyframes panelFloat {
+
+            0%,
+            100% {
+                transform: rotateX(0) rotateY(0) translateY(0)
+            }
+
+            50% {
+                transform: rotateX(1.5deg) rotateY(-2deg) translateY(-8px)
+            }
+        }
+
+        @keyframes productFloat {
+
+            0%,
+            100% {
+                transform: translate3d(0, 0, 0) scale(1)
+            }
+
+            50% {
+                transform: translate3d(0, -12px, 18px) scale(1.025)
+            }
+        }
+
+        @keyframes pillRise {
+            from {
+                opacity: 0;
+                transform: translateY(10px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+
+            .mono-hero,
+            .hero-sweep,
+            .hero-visual-card,
+            .hero-product,
+            .store-pill {
+                animation: none
+            }
+
+            .store-pill {
+                opacity: 1
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all .8s cubic-bezier(.5, 0, 0, 1)
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-black selection:text-white overflow-x-hidden bg-white text-slate-900">
+
+    <!-- Navigation Component Placeholder -->
+    <div id="header-placeholder"></div>
+
+    <!-- Hero Section -->
+    <section class="mono-hero relative pt-32 pb-20 lg:pt-44 lg:pb-28 overflow-hidden bg-black">
+        <!-- Sweep line shine -->
+        <div class="hero-sweep pointer-events-none absolute inset-0 -z-10 bg-transparent"></div>
+
+        <!-- Glowing background gradients -->
+        <div
+            class="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(217,119,6,0.12),transparent_50%)] pointer-events-none">
+        </div>
+        <div
+            class="absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,rgba(255,255,255,0.03),transparent_40%)] pointer-events-none">
+        </div>
+        <div class="absolute bottom-0 left-0 w-1/2 h-1/2 bg-amber-700/5 blur-[120px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-[90rem] mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-12 items-center">
+                <div class="text-center lg:text-left">
+                    <p class="text-white/60 font-bold tracking-[0.28em] uppercase mb-4 reveal">Shop Online</p>
+                    <h1
+                        class="text-4xl md:text-6xl lg:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight reveal delay-100">
+                        Buy Anjali Products From Trusted Stores.
+                    </h1>
+                    <p
+                        class="text-lg md:text-xl text-white/70 max-w-2xl mx-auto lg:mx-0 font-light leading-relaxed reveal delay-200">
+                        Choose your preferred platform and order premium oils, dals, and rice with a clean, direct
+                        shopping experience.
+                    </p>
+                    <div class="mt-9 flex flex-wrap justify-center gap-3 lg:justify-start reveal delay-200">
+                        <span
+                            class="store-pill rounded-full border border-white/20 px-4 py-2 text-sm font-bold text-white/75">Anjali
+                            Store</span>
+                        <span
+                            class="store-pill rounded-full border border-white/20 px-4 py-2 text-sm font-bold text-white/75">Amazon</span>
+                        <span
+                            class="store-pill rounded-full border border-white/20 px-4 py-2 text-sm font-bold text-white/75">Flipkart</span>
+                        <span
+                            class="store-pill rounded-full border border-white/20 px-4 py-2 text-sm font-bold text-white/75">JioMart</span>
+                    </div>
+                </div>
+
+                <div class="relative min-h-[430px] [perspective:1000px] reveal delay-100">
+                    <div
+                        class="hero-visual-card absolute inset-0 rounded-[2rem] border border-white/15 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),transparent_42%),rgba(255,255,255,0.035)] shadow-[0_30px_90px_rgba(0,0,0,0.45)] [transform-style:preserve-3d] after:pointer-events-none after:absolute after:inset-4 after:rounded-[1.5rem]">
+                    </div>
+                    <div
+                        class="absolute left-6 top-6 rounded-full border border-white/15 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.2em] text-white/55">
+                        Direct Buying Links
+                    </div>
+                    <img src="assets/Product/anjali-gingelly-oil.png" alt="Anjali Gingelly Oil"
+                        class="hero-product absolute left-4 top-16 w-[42%] max-w-[240px] drop-shadow-2xl sm:left-12 [filter:grayscale(0.08)_contrast(1.04)] [will-change:transform]">
+                    <img src="assets/Product/Sunlora-sunflower-15kg-madurai.png" alt="Sunlora Sunflower Oil"
+                        class="hero-product hero-product-secondary absolute right-4 top-10 w-[44%] max-w-[250px] drop-shadow-2xl sm:right-12 [filter:grayscale(0.08)_contrast(1.04)] [will-change:transform]">
+                    <img src="assets/Product/toor-dall.png" alt="Anjali Toor Dal"
+                        class="hero-product hero-product-third absolute bottom-7 left-[29%] w-[42%] max-w-[250px] drop-shadow-2xl [filter:grayscale(0.08)_contrast(1.04)] [will-change:transform]">
+                    <div
+                        class="absolute bottom-6 right-6 rounded-2xl border border-white/15 bg-black/70 px-5 py-4 text-left backdrop-blur">
+                        <p class="text-xs font-extrabold uppercase tracking-[0.22em] text-white/45">Available Online</p>
+                        <p class="mt-1 text-xl font-extrabold text-white">4 trusted stores</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Links -->
+    <section id="where-to-buy" class="py-24 bg-white relative">
+        <div class="max-w-[90rem] mx-auto px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+                <p class="text-xs font-extrabold tracking-[0.28em] uppercase text-slate-900/50 mb-4">Four Ways To Buy
+                </p>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-5">Pick a store and continue shopping.
+                </h2>
+                <p class="text-lg leading-relaxed text-slate-900/60">
+                    These links open official or trusted marketplaces in a new tab.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+                <article
+                    class="group reveal rounded-[1.5rem] border border-black/10 bg-white p-7 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_28px_70px_rgba(0,0,0,0.18)]">
+                    <div class="mb-7 flex h-56 items-center justify-center rounded-2xl bg-neutral-100 p-5">
+                        <img src="assets/Product/anjali-gingelly-oil.png" alt="Anjali product pack"
+                            class="max-h-full object-contain contrast-105 transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0">
+                    </div>
+                    <div class="mb-6 flex items-start justify-between gap-4">
+                        <div>
+                            <p class="text-xs font-extrabold tracking-[0.22em] uppercase text-slate-900/40">Official</p>
+                            <h3 class="mt-2 text-2xl font-extrabold text-slate-900">Anjali Store</h3>
+                        </div>
+                        <span class="rounded-full border border-black px-3 py-1 text-xs font-bold">01</span>
+                    </div>
+                    <p class="mb-8 min-h-[4.5rem] text-slate-900/60 leading-relaxed">
+                        Shop Anjali’s full range of official products online.”
+                    </p>
+                    <a href="https://anjalishopping.com/" target="_blank" rel="noopener noreferrer"
+                        class="block rounded-full bg-accent px-6 py-3.5 text-center font-bold text-white transition-colors hover:bg-neutral-800">
+                        Open Store
+                    </a>
+                </article>
+
+                <article
+                    class="group reveal delay-100 rounded-[1.5rem] border border-black/10 bg-white p-7 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_28px_70px_rgba(0,0,0,0.18)]">
+                    <div class="mb-7 flex h-56 items-center justify-center rounded-2xl bg-neutral-100 p-5">
+                        <img src="assets/Product/Sunlora-sunflower-15kg-madurai.png" alt="Sunlora product pack"
+                            class="max-h-full object-contain contrast-105 transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0">
+                    </div>
+                    <div class="mb-6 flex items-start justify-between gap-4">
+                        <div>
+                            <p class="text-xs font-extrabold tracking-[0.22em] uppercase text-slate-900/40">Marketplace
+                            </p>
+                            <h3 class="mt-2 text-2xl font-extrabold text-slate-900">Amazon</h3>
+                        </div>
+                        <span class="rounded-full border border-black px-3 py-1 text-xs font-bold">02</span>
+                    </div>
+                    <p class="mb-8 min-h-[4.5rem] text-slate-900/60 leading-relaxed">
+                        Browse Anjali products on Amazon India.
+                    </p>
+                    <a href="https://www.amazon.in/stores/AnjaliCart/page/48CF6FD5-1F8F-47CF-810C-9F47083E3E60?ref_=ast_bln"
+                        target="_blank" rel="noopener noreferrer"
+                        class="block rounded-full bg-accent px-6 py-3.5 text-center font-bold text-white transition-colors hover:bg-neutral-800">
+                        Open Amazon
+                    </a>
+                </article>
+
+                <article
+                    class="group reveal delay-200 rounded-[1.5rem] border border-black/10 bg-white p-7 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_28px_70px_rgba(0,0,0,0.18)]">
+                    <div class="mb-7 flex h-56 items-center justify-center rounded-2xl bg-neutral-100 p-5">
+                        <img src="assets/Product/king-tin-anjali-madurai.png" alt="Anjali oil tin"
+                            class="max-h-full object-contain contrast-105 transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0">
+                    </div>
+                    <div class="mb-6 flex items-start justify-between gap-4">
+                        <div>
+                            <p class="text-xs font-extrabold tracking-[0.22em] uppercase text-slate-900/40">Marketplace
+                            </p>
+                            <h3 class="mt-2 text-2xl font-extrabold text-slate-900">Flipkart</h3>
+                        </div>
+                        <span class="rounded-full border border-black px-3 py-1 text-xs font-bold">03</span>
+                    </div>
+                    <p class="mb-8 min-h-[4.5rem] text-slate-900/60 leading-relaxed">
+                        Find selected Anjali products on Flipkart, including premium oil packs.
+                    </p>
+                    <a href="https://www.flipkart.com/anjali-5-litre-can-sesame-oil/p/itm452984a4fd8a4?pid=EDOG3SHFTAHWNAHJ"
+                        target="_blank" rel="noopener noreferrer"
+                        class="block rounded-full bg-accent px-6 py-3.5 text-center font-bold text-white transition-colors hover:bg-neutral-800">
+                        Open Flipkart
+                    </a>
+                </article>
+
+                <article
+                    class="group reveal delay-200 rounded-[1.5rem] border border-black/10 bg-white p-7 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_28px_70px_rgba(0,0,0,0.18)]">
+                    <div class="mb-7 flex h-56 items-center justify-center rounded-2xl bg-neutral-100 p-5">
+                        <img src="assets/Product/yenstar-groundnut-15kg-madurai.png" alt="Yenstar Groundnut Oil"
+                            class="max-h-full object-contain  contrast-105 transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0">
+                    </div>
+                    <div class="mb-6 flex items-start justify-between gap-4">
+                        <div>
+                            <p class="text-xs font-extrabold tracking-[0.22em] uppercase text-slate-900/40">Marketplace
+                            </p>
+                            <h3 class="mt-2 text-2xl font-extrabold text-slate-900">JioMart</h3>
+                        </div>
+                        <span class="rounded-full border border-black px-3 py-1 text-xs font-bold">04</span>
+                    </div>
+                    <p class="mb-8 min-h-[4.5rem] text-slate-900/60 leading-relaxed">
+                        Add Anjali oil products to your grocery cart through JioMart search and delivery.
+                    </p>
+                    <a href="https://www.jiomart.com/search/anjali%20oil" target="_blank" rel="noopener noreferrer"
+                        class="block rounded-full bg-accent px-6 py-3.5 text-center font-bold text-white transition-colors hover:bg-neutral-800">
+                        Open JioMart
+                    </a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="bg-black py-20 text-white">
+        <div class="max-w-5xl mx-auto px-6 lg:px-8 text-center reveal">
+            <p class="text-xs font-extrabold tracking-[0.28em] uppercase text-white/50 mb-4">Need Assistance?</p>
+            <h2 class="text-3xl md:text-4xl font-extrabold mb-6">Looking for bulk supply or product details?</h2>
+            <p class="mx-auto max-w-2xl text-lg leading-relaxed text-white/65 mb-9">
+                Contact our team for availability, pack sizes, distribution, and business enquiries.
+            </p>
+            <a href="contact.html"
+                class="inline-flex rounded-full bg-white px-8 py-4 font-bold text-slate-900 transition-colors hover:bg-neutral-200">
+                Contact Us
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer Component Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            document.querySelectorAll('.reveal').forEach((element) => {
+                observer.observe(element);
+            });
+        });
+    </script>
+    <script src="components.js"></script>
+</body>
+
+</html>

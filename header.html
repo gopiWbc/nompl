@@ -1,0 +1,152 @@
+<nav
+    class="font-menu fixed w-full z-50 bg-white/90 backdrop-blur-xl border-b border-black/5 shadow-[0_4px_18px_rgba(0,0,0,0.04)] transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="flex items-center justify-between h-24">
+            <!-- Logo -->
+            <div class="flex-shrink-0 flex items-center gap-3">
+                <img src="assets/img/nompl-www-logo.png" alt="Nataraj Oil Mills"
+                    class="rounded-full" style="max-width: 200px;">
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <div class="flex items-center md:hidden">
+                <button type="button" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')"
+                    class="text-brand-900 hover:text-accent focus:outline-none">
+                    <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Links (Desktop) -->
+            <div class="hidden md:block">
+                <div class="ml-10 flex items-center space-x-8">
+                    <a href="index.html" class="text-brand-600 hover:text-accent font-medium transition-colors text-xl">Home</a>
+                    <a href="about-us.html"
+                        class="text-brand-600 hover:text-accent font-medium transition-colors text-xl">About</a>
+                    <a href="products.html"
+                        class="text-brand-600 hover:text-accent font-medium transition-colors text-xl">Products</a>
+
+                    <!-- Dropdown for Shopping -->
+                    <div class="relative group">
+                        <button
+                            class="flex items-center gap-1 text-brand-600 hover:text-accent font-medium transition-colors focus:outline-none text-xl">
+                            <span>Shopping</span>
+                            <svg class="w-4 h-4 transition-transform duration-200 group-hover:rotate-180" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div
+                            class="absolute left-0 mt-2 w-56 rounded-2xl bg-white border border-brand-100 shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50 overflow-hidden py-2">
+                            <a href="shoping.html"
+                                class="block px-5 py-3 text-sm font-semibold text-brand-900 hover:bg-brand-50 hover:text-accent border-b border-brand-50/50">
+                                <span class="block ">All Stores Overview</span>
+                                <span class="text-xs font-normal text-brand-500">View direct buying channels</span>
+                            </a>
+                            <a href="https://anjalishopping.com/" target="_blank" rel="noopener noreferrer"
+                                class="flex items-center justify-between px-5 py-3 text-sm text-brand-700 hover:bg-brand-50 hover:text-accent transition-colors font-medium">
+                                <span>Anjali Store</span>
+                                <span
+                                    class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 bg-amber-500/10 px-2 py-0.5 rounded">Official</span>
+                            </a>
+                            <a href="https://www.amazon.in/stores/AnjaliCart/page/48CF6FD5-1F8F-47CF-810C-9F47083E3E60?ref_=ast_bln"
+                                target="_blank" rel="noopener noreferrer"
+                                class="flex items-center justify-between px-5 py-3 text-sm text-brand-700 hover:bg-brand-50 hover:text-accent transition-colors font-medium">
+                                <span>Amazon</span>
+                            </a>
+                            <a href="https://www.flipkart.com/anjali-5-litre-can-sesame-oil/p/itm452984a4fd8a4?pid=EDOG3SHFTAHWNAHJ"
+                                target="_blank" rel="noopener noreferrer"
+                                class="flex items-center justify-between px-5 py-3 text-sm text-brand-700 hover:bg-brand-50 hover:text-accent transition-colors font-medium">
+                                <span>Flipkart</span>
+                            </a>
+                            <a href="https://www.jiomart.com/search/anjali%20oil" target="_blank"
+                                rel="noopener noreferrer"
+                                class="flex items-center justify-between px-5 py-3 text-sm text-brand-700 hover:bg-brand-50 hover:text-accent transition-colors font-medium">
+                                <span>JioMart</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- <a href="contact.html"
+                        class="text-brand-600 hover:text-accent font-medium transition-colors">Contact</a> -->
+                    <a href="shoping.html"
+                            class="hero-btn-shine relative overflow-hidden inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 bg-accent hover:bg-accent text-white rounded-full font-bold text-xs sm:text-sm lg:text-[15px] transition-all duration-300 shadow-[0_10px_28px_rgba(250,219,37,0.3)] hover:-translate-y-0.5 group">
+                            <span class="relative z-10 text-white">Contact Us</span>
+                        </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu (Hidden by default) -->
+    <div id="mobile-menu"
+        class="hidden md:hidden bg-white/95 backdrop-blur-lg border-t border-brand-100 absolute w-full left-0 top-24 shadow-2xl">
+        <div class="px-6 pt-4 pb-6 space-y-4 flex flex-col">
+            <a href="index.html"
+                class="block text-brand-900 hover:text-accent font-semibold text-lg py-2 border-b border-brand-50">Home</a>
+            <a href="about-us.html"
+                class="block text-brand-900 hover:text-accent font-semibold text-lg py-2 border-b border-brand-50">About</a>
+            <a href="products.html"
+                class="block text-brand-900 hover:text-accent font-semibold text-lg py-2 border-b border-brand-50">Products</a>
+
+            <!-- Mobile Dropdown for Shopping -->
+            <div>
+                <button
+                    onclick="document.getElementById('mobile-shopping-submenu').classList.toggle('hidden'); document.getElementById('mobile-shopping-arrow').classList.toggle('rotate-180')"
+                    class="flex items-center justify-between w-full text-brand-900 hover:text-accent font-semibold text-lg py-2 border-b border-brand-50 text-left focus:outline-none">
+                    <span>Shopping</span>
+                    <svg id="mobile-shopping-arrow" class="w-5 h-5 transition-transform duration-200" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div id="mobile-shopping-submenu"
+                    class="hidden pl-4 py-2 space-y-2 border-b border-brand-50 bg-brand-50/40 rounded-xl mt-1">
+                    <a href="shoping.html" class="block text-brand-800 hover:text-accent font-medium text-base py-1">All
+                        Stores Overview</a>
+                    <a href="https://anjalishopping.com/" target="_blank" rel="noopener noreferrer"
+                        class="flex items-center justify-between text-brand-700 hover:text-accent font-medium text-sm py-1 pr-4">
+                        <span>Anjali Store</span>
+                        <span
+                            class="text-[9px] font-extrabold uppercase text-amber-600 bg-amber-500/10 px-2 py-0.5 rounded">Official</span>
+                    </a>
+                    <a href="https://www.amazon.in/stores/AnjaliCart/page/48CF6FD5-1F8F-47CF-810C-9F47083E3E60?ref_=ast_bln"
+                        target="_blank" rel="noopener noreferrer"
+                        class="block text-brand-700 hover:text-accent font-medium text-sm py-1">Amazon India</a>
+                    <a href="https://www.flipkart.com/anjali-5-litre-can-sesame-oil/p/itm452984a4fd8a4?pid=EDOG3SHFTAHWNAHJ"
+                        target="_blank" rel="noopener noreferrer"
+                        class="block text-brand-700 hover:text-accent font-medium text-sm py-1">Flipkart</a>
+                    <a href="https://www.jiomart.com/search/anjali%20oil" target="_blank" rel="noopener noreferrer"
+                        class="block text-brand-700 hover:text-accent font-medium text-sm py-1">JioMart</a>
+                </div>
+            </div>
+
+            <a href="contact.html"
+                class="block text-brand-900 hover:text-accent font-semibold text-lg py-2 border-b border-brand-50">Contact</a>
+            <div class="pt-4">
+                <a href="shoping.html"
+                    class="block text-center bg-accent text-white hover:bg-accent-dark px-6 py-3 rounded-full font-bold transition-all shadow-lg">Shop
+                    Now</a>
+            </div>
+        </div>
+    </div>
+</nav>
+<style>
+    @media (min-width: 768px) and (max-width: 825px) {
+        nav .space-x-8 > a,
+        nav .space-x-8 > .relative > button {
+            font-size: 1rem !important;
+            line-height: 1.5rem !important;
+        }
+
+        nav .space-x-8 > a.hero-btn-shine,
+        nav .space-x-8 > a.hero-btn-shine span {
+            font-size: 0.5rem !important;
+            line-height: 1.2 !important;
+            white-space: nowrap;
+        }
+    }
+</style>

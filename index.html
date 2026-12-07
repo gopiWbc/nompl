@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nataraj Oil Mills Pvt. Ltd. | Premium Quality Since 1993</title>
+    <meta name="description" content="Explore our range of quality products: Anjali Oils, Varsha Rice etc.,">
+    <meta name="keywords"
+        content="Nompl, Nataraj Oil Mills, Anjali Oil, Anjali Groundnut Oil, Anjali Sesame Oil, Sunflower Oil, Nataraj Oil Mills Pvt. Ltd.">
+    <meta name="author" content="Nataraj Oil Mills">
+    <meta property="og:title" content="Nataraj Oil Mills Pvt. Ltd. | Premium Quality Since 1993">
+    <meta property="og:description" content="Explore our range of quality products: Anjali Oils, Varsha Rice etc.,">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="https://nompl.com/">
+    <link rel="shortcut icon" href="./assets/img/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+
+    <!-- Scripts & Stylesheets -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="tailwind-config.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #0f172a;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        ::selection {
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        /* Mono Grid Drift Animation */
+        .mono-hero {
+            background-image:
+                linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(0deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(180deg, #030303 0%, #111111 100%);
+            background-size: 60px 60px, 60px 60px, 100% 100%;
+            animation: gridDrift 20s linear infinite;
+        }
+
+        @keyframes gridDrift {
+            from {
+                background-position: 0 0, 0 0, 0 0;
+            }
+
+            to {
+                background-position: 60px 60px, -60px 60px, 0 0;
+            }
+        }
+
+        /* Sweep lighting effect */
+        .hero-sweep {
+            background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.06) 46%, transparent 58%);
+            animation: heroSweep 12s ease-in-out infinite;
+        }
+
+        @keyframes heroSweep {
+
+            0%,
+            42% {
+                transform: translateX(-70%);
+                opacity: 0;
+            }
+
+            56% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateX(70%);
+                opacity: 0;
+            }
+        }
+
+        /* 3D Float panel for showcase */
+        .hero-visual-card {
+            animation: panelFloat 8s ease-in-out infinite;
+        }
+
+        @keyframes panelFloat {
+
+            0%,
+            100% {
+                transform: rotateX(1deg) rotateY(-1.5deg) translateY(0);
+            }
+
+            50% {
+                transform: rotateX(-1deg) rotateY(1.5deg) translateY(-10px);
+            }
+        }
+
+        .hero-product-float {
+            animation: productFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes productFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-12px) scale(1.025);
+            }
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Delay Utilities */
+        .delay-100 {
+            transition-delay: 100ms;
+        }
+
+        .delay-200 {
+            transition-delay: 200ms;
+        }
+
+        .delay-300 {
+            transition-delay: 300ms;
+        }
+
+        .delay-400 {
+            transition-delay: 400ms;
+        }
+
+        /* Floating particles */
+        .particles::before,
+        .particles::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(rgba(255, 255, 255, 0.05), transparent 70%);
+            animation: moveParticle 15s linear infinite;
+            pointer-events: none;
+        }
+
+        .particles::after {
+            top: 50%;
+            left: 60%;
+            animation-duration: 20s;
+        }
+
+        @keyframes moveParticle {
+            0% {
+                transform: translateY(0) translateX(0);
+            }
+
+            50% {
+                transform: translateY(-30px) translateX(20px);
+            }
+
+            100% {
+                transform: translateY(0) translateX(0);
+            }
+        }
+
+        /* Glass Cards */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Oil drop pulse */
+        .oil-pulse {
+            animation: pulseAmber 2.5s infinite;
+        }
+
+        @keyframes pulseAmber {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 0 15px rgba(245, 158, 11, 0);
+            }
+        }
+
+        /* Smooth Image Hover */
+        .img-hover {
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .group:hover .img-hover {
+            transform: scale(1.04);
+        }
+
+        /* Hero Dark Heritage Animations */
+        @keyframes heroKenBurns {
+            0% {
+                transform: scale(1) translate3d(0, 0, 0);
+            }
+
+            100% {
+                transform: scale(1.05) translate3d(-0.8%, -0.4%, 0);
+            }
+        }
+
+        .hero-bg-kenburns {
+            animation: heroKenBurns 22s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+
+        @keyframes swooshReveal {
+            0% {
+                clip-path: inset(0 100% 0 0);
+                opacity: 0.2;
+            }
+
+            100% {
+                clip-path: inset(0 0 0 0);
+                opacity: 1;
+            }
+        }
+
+        .hero-swoosh-draw {
+            animation: swooshReveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+        }
+
+        @keyframes sparkPulse {
+
+            0%,
+            100% {
+                opacity: 0.75;
+                transform: scale(1) rotate(0deg);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.14) rotate(4deg);
+            }
+        }
+
+        .hero-spark {
+            animation: sparkPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes btnShine {
+
+            0%,
+            60% {
+                transform: translateX(-150%) skewX(-20deg);
+            }
+
+            100% {
+                transform: translateX(250%) skewX(-20deg);
+            }
+        }
+
+        .hero-btn-shine::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 45%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            animation: btnShine 4.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        /* Smooth Parallax Helper */
+        .parallax-layer {
+            will-change: transform;
+            transform: translate3d(0, 0, 0) scale(1.08);
+        }
+
+        /* Top-Left Oil Drop Leak Animation (#quality) */
+        @keyframes oilNeckSwell {
+            0%,
+            100% {
+                transform: scaleX(1) scaleY(0.55);
+                opacity: 0.75;
+            }
+
+            38% {
+                transform: scaleX(1.15) scaleY(1.15);
+                opacity: 1;
+            }
+
+            48% {
+                transform: scaleX(0.85) scaleY(0.65);
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes oilDropFall {
+            0%,
+            18% {
+                transform: translate3d(0, -4px, 0) scale(0.35);
+                opacity: 0;
+            }
+
+            40% {
+                transform: translate3d(0, 10px, 0) scale(1);
+                opacity: 1;
+            }
+
+            48% {
+                transform: translate3d(0, 22px, 0) scaleX(0.92) scaleY(1.12);
+                opacity: 1;
+            }
+
+            82% {
+                transform: translate3d(0, 155px, 0) scaleX(0.86) scaleY(1.2);
+                opacity: 0.95;
+            }
+
+            100% {
+                transform: translate3d(0, 185px, 0) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        @keyframes oilSplashRipple {
+            0%,
+            76% {
+                transform: scale(0.2);
+                opacity: 0;
+            }
+
+            84% {
+                transform: scale(0.9);
+                opacity: 0.75;
+            }
+
+            100% {
+                transform: scale(2.1);
+                opacity: 0;
+            }
+        }
+
+        .oil-leak-neck {
+            transform-origin: top center;
+            animation: oilNeckSwell var(--drip-dur, 3.6s) ease-in-out var(--drip-delay, 0s) infinite;
+        }
+
+        .oil-leak-drop {
+            transform-origin: top center;
+            animation: oilDropFall var(--drip-dur, 3.6s) cubic-bezier(0.45, 0, 0.85, 0.5) var(--drip-delay, 0s) infinite;
+            will-change: transform, opacity;
+        }
+
+        .oil-leak-ripple {
+            animation: oilSplashRipple var(--drip-dur, 3.6s) ease-out var(--drip-delay, 0s) infinite;
+            will-change: transform, opacity;
+        }
+
+        /* Holographic Circle Frame & Sheen (#process) */
+        @keyframes holoSpin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes holoSweep {
+            0%,
+            45% {
+                transform: translateX(-130%) rotate(15deg);
+                opacity: 0;
+            }
+
+            65% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateX(130%) rotate(15deg);
+                opacity: 0;
+            }
+        }
+
+        .holo-conic-ring {
+            background: conic-gradient(from 0deg, #f59e0b, #fde047, #38bdf8, #818cf8, #ec4899, #f59e0b);
+            animation: holoSpin 7s linear infinite;
+            will-change: transform;
+        }
+
+        .holo-orbit-ring {
+            animation: holoSpin 20s linear infinite reverse;
+            will-change: transform;
+        }
+
+        .holo-sheen::after {
+            content: '';
+            position: absolute;
+            inset: -40%;
+            background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.4) 48%, rgba(56, 189, 248, 0.22) 54%, rgba(245, 158, 11, 0.25) 60%, transparent 72%);
+            animation: holoSweep 5.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        /* Brands Section Corner Botanical & Oil Drop Decorations */
+        @keyframes brandsFloat {
+            0%,
+            100% {
+                transform: translate3d(0, 0, 0);
+            }
+
+            50% {
+                transform: translate3d(0, -9px, 0);
+            }
+        }
+
+        @keyframes brandsFloatAlt {
+            0%,
+            100% {
+                transform: translate3d(0, 0, 0) rotate(0deg);
+            }
+
+            50% {
+                transform: translate3d(3px, 8px, 0) rotate(3deg);
+            }
+        }
+
+        @keyframes brandsRipple {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.55;
+            }
+
+            100% {
+                transform: scale(1.45);
+                opacity: 0;
+            }
+        }
+
+        .brands-float {
+            animation: brandsFloat 5.5s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .brands-float-alt {
+            animation: brandsFloatAlt 6.8s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .brands-orbit-slow {
+            animation: holoSpin 30s linear infinite;
+            will-change: transform;
+        }
+
+        .brands-orbit-reverse {
+            animation: holoSpin 34s linear infinite reverse;
+            will-change: transform;
+        }
+
+        .brands-ripple {
+            animation: brandsRipple 3.6s ease-out infinite;
+            will-change: transform, opacity;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .hero-bg-kenburns,
+            .hero-swoosh-draw,
+            .hero-spark,
+            .hero-btn-shine::after,
+            .hero-visual-card,
+            .oil-leak-neck,
+            .oil-leak-drop,
+            .oil-leak-ripple,
+            .holo-conic-ring,
+            .holo-orbit-ring,
+            .holo-sheen::after,
+            .brands-float,
+            .brands-float-alt,
+            .brands-orbit-slow,
+            .brands-orbit-reverse,
+            .brands-ripple {
+                animation: none !important;
+            }
+
+            .parallax-layer {
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-black selection:text-white overflow-x-hidden bg-white">
+
+    <!-- Navigation Placeholder -->
+    <div id="header-placeholder"></div>
+
+    <!-- Hero Section (Dark Gradient Overlay over Heritage Ink Sketch) -->
+    <section
+        class="relative min-h-[540px] md:min-h-[640px] lg:min-h-screen flex flex-col justify-between pt-28 pb-6 sm:pt-32 lg:pt-36 lg:pb-10 overflow-hidden bg-[#111111] border-b border-white/10">
+        <!-- Background Image: Nataraj Oil Mill Architectural Sketch -->
+        <div class="hero-bg-kenburns absolute inset-0 bg-cover bg-center lg:bg-[position:center_55%] bg-no-repeat"
+            style="background-image: url('assets/img/Nataraj-Oil-Mill-Sketch-with-Sesame-Jar.jpg'); margin-top: 60px;">
+            <!-- <div class="hero-bg-kenburns absolute inset-0 bg-cover bg-center lg:bg-[position:center_55%] bg-no-repeat" style="background-image: url('assets/img/Nataraj-Oil-Mill-Sketch-with-Sesame-Jar.webp'); margin-top: 60px;"> -->
+        </div>
+
+        <!-- Dark Black Gradient Overlay (Bottom to Top) -->
+        <div
+            class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 via-[50%] to-black/40 pointer-events-none">
+        </div>
+
+        <div class="relative z-10 max-w-[90rem] mx-auto px-5 sm:px-6 lg:px-8 w-full my-auto mb-0">
+            <!-- Top Row: Left Heritage Copy & Right Golden-Framed Product Showcase -->
+            <div class="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-8 lg:gap-12 items-center">
+                <!-- Hero Left -->
+                <div class="text-left flex flex-col items-start">
+                    <!-- Top Pill Badge with Golden Leaf (Hidden <= 767px Mobile) -->
+                    <div
+                        class="reveal hidden md:inline-flex items-center gap-2 rounded-full border border-[#fadb25]/65 bg-black/55 px-4 py-1.5 text-[11px] lg:text-xs font-bold uppercase tracking-[0.16em] text-[#faf6e8] mb-5 backdrop-blur-md shadow-sm">
+                        <svg class="w-3.5 h-3.5 text-[#fadb25] shrink-0" viewBox="0 0 24 24" fill="currentColor"
+                            aria-hidden="true">
+                            <path
+                                d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z" />
+                        </svg>
+                        <span>Established 1993</span>
+                        <span class="text-white/35">|</span>
+                        <span class="text-[#fadb25]">30+ Years of Trust</span>
+                    </div>
+
+                    <!-- Main Headline (Wraps on Mobile, Single Line sm-md, 3-Line Stack on Desktop lg+) -->
+                    <h1
+                        class="text-[1.5rem] sm:text-[1.6rem] md:text-[1.9rem] lg:text-[3rem] font-bold tracking-tight text-white mb-4 sm:mb-5 leading-[1.15] lg:leading-[1.08] whitespace-normal sm:whitespace-nowrap lg:whitespace-normal reveal delay-100 drop-shadow-[0_4px_16px_rgba(0,0,0,0.5)]">
+                        <span class="inline lg:block">Pure Tradition</span>
+                        <span class="inline lg:block text-[#fadb25]">Unmatched Purity </span>
+                        <!-- <span class="inline-flex items-center gap-2 sm:gap-2.5 lg:gap-3">
+                            <span>Purity.</span> -->
+                            <!-- <svg class="hero-swoosh-draw w-14 sm:w-16 md:w-20 lg:w-28 h-3 sm:h-3.5 text-[#fadb25] translate-y-1"
+                                viewBox="0 0 150 18" fill="none" aria-hidden="true">
+                                <path d="M2 15C44 5 104 3 148 7.5C105 6.8 48 9.2 2 17Z" fill="currentColor" />
+                            </svg> -->
+                        </span>
+                    </h1>
+
+                    <!-- Subtitle with Vertical Gold Accent Line -->
+                    <p
+                        class="text-[13px] sm:text-sm md:text-[15px] lg:text-base text-neutral-200 font-normal leading-relaxed mb-6 sm:mb-7 pl-3.5 sm:pl-4 border-l-[3px] border-[#fadb25]/85 reveal delay-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]">
+                        Premium-grade cooking oils and wholesome dals, crafted with decades of heritage and perfected
+                        through advanced automation.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto reveal delay-300">
+                        <a href="shoping.html"
+                            class="hero-btn-shine relative overflow-hidden inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 bg-accent hover:bg-accent text-white rounded-full font-bold text-xs sm:text-sm lg:text-[15px] transition-all duration-300 shadow-[0_10px_28px_rgba(250,219,37,0.3)] hover:-translate-y-0.5 group">
+                            <i data-lucide="shopping-cart" class="w-3.5 h-3.5 sm:w-4 sm:h-4 relative z-10 text-white"></i>
+                            <span class="relative z-10 text-white">Shop Online</span>
+                            <i data-lucide="arrow-up-right"
+                                class="w-3.5 h-3.5 sm:w-4 sm:h-4 relative z-10 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                        </a>
+                        <a href="products.html"
+                            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 bg-black/55 hover:bg-black/75 text-white border border-white/60 hover:border-white rounded-full font-semibold text-xs sm:text-sm lg:text-[15px] transition-all duration-300 backdrop-blur-md shadow-[0_6px_18px_rgba(0,0,0,0.3)] hover:-translate-y-0.5 group">
+                            <i data-lucide="package" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white"></i>
+                            <span>Explore Products</span>
+                            <i data-lucide="arrow-right"
+                                class="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:translate-x-1 text-white"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Right: Luminous Golden-Bordered Product Card (Hidden <= 767px, Below Text 768px-1023px, Right >= 1024px) -->
+                <div
+                    class="hidden md:block relative w-full max-w-[460px] md:mx-0 lg:ml-auto [perspective:1000px] reveal delay-200">
+                    <!-- Decorative Top-Right Spark Rays -->
+                    <svg class="hero-spark absolute -top-5 -right-5 w-8 h-8 text-[#fadb25] pointer-events-none z-20"
+                        viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <path d="M7 13L11 4M15 17L25 10M18 23L28 22" stroke="currentColor" stroke-width="2.4"
+                            stroke-linecap="round" />
+                    </svg>
+
+                    <div
+                        class="hero-visual-card relative rounded-2xl overflow-hidden border-2 border-[#fadb25]/90 bg-[#2a170a] shadow-[0_0_30px_rgba(250,219,37,0.3),0_24px_60px_rgba(0,0,0,0.65)] [transform-style:preserve-3d]">
+                        <img src="assets/img/Home_12.webp" alt="Anjali Premium Products Range"
+                            class="w-full h-auto object-cover block">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Feature Strip (Dark Translucent Styling matching Reference) -->
+        <div class="relative z-10 max-w-[90rem] mx-auto px-5 sm:px-6 lg:px-8 w-full mt-8 sm:mt-10 reveal delay-300">
+            <div class="max-w-4xl grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-0 md:divide-x md:divide-white/25">
+                <!-- Feature 1 -->
+                <div class="flex items-center gap-3 sm:gap-3.5 md:pr-6 group">
+                    <div
+                        class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-[#fadb25]/70 bg-black/50 backdrop-blur-sm flex items-center justify-center shrink-0 text-[#fadb25] group-hover:bg-[#fadb25]/15 transition-colors duration-300">
+                        <i data-lucide="leaf" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-bold text-xs sm:text-sm leading-snug drop-shadow-sm">Premium Quality
+                        </h3>
+                        <p class="text-neutral-200/90 text-[11px] sm:text-xs mt-0.5 drop-shadow-sm">Carefully Selected
+                            Ingredients</p>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="flex items-center gap-3 sm:gap-3.5 md:px-6 group">
+                    <div
+                        class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-[#fadb25]/70 bg-black/50 backdrop-blur-sm flex items-center justify-center shrink-0 text-[#fadb25] group-hover:bg-[#fadb25]/15 transition-colors duration-300">
+                        <i data-lucide="wheat" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-bold text-xs sm:text-sm leading-snug drop-shadow-sm">Wholesome
+                            Goodness</h3>
+                        <p class="text-neutral-200/90 text-[11px] sm:text-xs mt-0.5 drop-shadow-sm">Quality Oils &amp;
+                            Dals</p>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="flex items-center gap-3 sm:gap-3.5 md:pl-6 group">
+                    <div
+                        class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-[#fadb25]/70 bg-black/50 backdrop-blur-sm flex items-center justify-center shrink-0 text-[#fadb25] group-hover:bg-[#fadb25]/15 transition-colors duration-300">
+                        <i data-lucide="settings"
+                            class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-bold text-xs sm:text-sm leading-snug drop-shadow-sm">Modern
+                            Technology</h3>
+                        <p class="text-neutral-200/90 text-[11px] sm:text-xs mt-0.5 drop-shadow-sm">Advanced Automation
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quality Guarantee Section (oilmill.jpg Background with 80% Black Overlay) -->
+    <section id="quality" class="py-28 bg-[#08080a] relative border-b border-white/10 overflow-hidden">
+        <!-- Background Image: oilmill.jpg -->
+        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat pointer-events-none"
+            style="background-image: url('assets/img/oilmill.jpg');"></div>
+
+        <!-- 80% Black Overlay -->
+        <div class="absolute inset-0 bg-black/90 pointer-events-none"></div>
+
+        <!-- Subtle Ambient Glow -->
+        <div
+            class="absolute inset-0 bg-[radial-gradient(circle_at_20%_25%,rgba(245,158,11,0.08),transparent_45%)] pointer-events-none">
+        </div>
+            <!-- Secondary Smaller Offset Drip -->
+            <div class="relative flex flex-col items-center w-5" style="--drip-dur: 4.4s; --drip-delay: 1.8s;">
+                <svg class="oil-leak-neck w-5 h-3.5 text-amber-400/90 drop-shadow-[0_2px_6px_rgba(245,158,11,0.45)]"
+                    viewBox="0 0 32 20" fill="none">
+                    <path d="M0 0H32C24 2 20 8 16 18C12 8 8 2 0 0Z" fill="url(#oilLeakGrad1)" />
+                </svg>
+                <svg class="oil-leak-drop -mt-1.5 w-3.5 h-5 drop-shadow-[0_0_8px_rgba(245,158,11,0.6)]"
+                    viewBox="0 0 24 34" fill="none">
+                    <path d="M12 1C12 1 22 14.5 22 22.5C22 28.299 17.523 33 12 33C6.477 33 2 28.299 2 22.5C2 14.5 12 1 12 1Z"
+                        fill="url(#oilDropGrad1)" />
+                </svg>
+                <span
+                    class="oil-leak-ripple absolute top-[188px] w-5 h-1.5 rounded-full border border-amber-300/65"></span>
+            </div>
+        </div>
+
+        <div class="max-w-[100rem] mx-auto px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Quality Copy -->
+                <div class="reveal">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="h-[2px] w-8 bg-amber-400"></div>
+                        <h2 class="text-sm font-bold text-amber-400 tracking-[0.3em] uppercase">Quality Standards</h2>
+                    </div>
+
+                    <h3 class="text-2xl md:text-3xl font-extrabold mb-8 text-white leading-tight">
+                        Experience Uncompromising<br>
+                        <span class="font-light text-neutral-400">Factory Excellence.</span>
+                    </h3>
+
+                    <p class="text-neutral-300 text-lg leading-relaxed mb-10">
+                        We pride ourselves on providing the freshest ingredients directly from our mills. Our commitment
+                        to world-class safety and quality standards ensures that every pack delivers authentic aroma,
+                        hygiene, and unbeatable flavor.
+                    </p>
+
+                    <!-- Features Stack -->
+                    <div class="space-y-6 mb-10">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="flex-shrink-0 w-11 h-11 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Rigorous Crop Selection</h4>
+                                <p class="text-md text-neutral-400 mt-1">Sourced from prime agricultural zones across
+                                    India, hand-picked for quality.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="flex-shrink-0 w-11 h-11 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center">
+                                <i data-lucide="shield-check" class="w-5 h-5 text-amber-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Hygienic Modern Packing</h4>
+                                <p class="text-md text-neutral-400 mt-1">100% untouched packaging lines ensure complete
+                                    food safety standards.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="flex-shrink-0 w-11 h-11 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center">
+                                <i data-lucide="sparkles" class="w-5 h-5 text-amber-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Natural Nutrient Retention</h4>
+                                <p class="text-md text-neutral-400 mt-1">Our processes preserve natural vitamins, rich
+                                    flavors, and essential fats.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="about-us.html"
+                        class="inline-flex items-center gap-2 text-white font-extrabold hover:text-amber-400 transition-colors pb-2 border-b-2 border-white/20 hover:border-amber-400 group">
+                        <span>Our Heritage & Standards</span>
+                        <i data-lucide="arrow-up-right"
+                            class="w-4 h-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"></i>
+                    </a>
+                </div>
+
+                <!-- Quality Visual (Scroll-Synchronized Right-to-Left Slide) -->
+                <div class="relative w-full max-w-[550px] mx-auto group will-change-transform" data-scroll-slide="left">
+                    <div
+                        class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-amber-500/15 via-transparent to-white/10 opacity-70 blur-xl pointer-events-none">
+                    </div>
+                    <div
+                        class="relative w-full rounded-2xl overflow-hidden border border-white/15 p-2 bg-white/[0.04] backdrop-blur-md shadow-[0_25px_70px_rgba(0,0,0,0.75)]">
+                        <img src="assets/img/Home_1Quality-Standards.jpg" alt="Purity Check & Standard Assessment"
+                            class="w-full h-auto object-cover rounded-xl img-hover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Automated Process Section (Clean White Background) -->
+    <section id="process" class="py-28 bg-white relative border-y border-neutral-200/80 overflow-hidden">
+        <!-- Glowing Ambient Dots -->
+        <div
+            class="absolute -top-40 -right-40 w-96 h-96 bg-black/[0.015] rounded-full blur-[100px] pointer-events-none">
+        </div>
+        <div
+            class="absolute -bottom-40 -left-40 w-96 h-96 bg-amber-500/[0.04] rounded-full blur-[100px] pointer-events-none">
+        </div>
+
+        <div class="max-w-[100rem] mx-auto px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-3 lg:grid-cols-3 gap-16 items-center">
+                <!-- Process Visual (Left Holographic Circle Frame) -->
+                <div class="col-span-3 lg:col-span-1 relative flex items-center justify-center group reveal delay-100">
+                    <div class="relative w-full aspect-square flex items-center justify-center">
+                        <!-- Outer Iridescent Ambient Glow -->
+                        <div
+                            class="absolute -inset-4 rounded-full bg-gradient-to-tr from-amber-400/25 via-sky-400/20 to-fuchsia-400/20 blur-2xl opacity-75 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
+                        </div>
+
+                        <!-- Outer Counter-Rotating Dashed Halo Ring -->
+                        <div
+                            class="holo-orbit-ring absolute -inset-3 rounded-full border-4 border-dashed border-amber-500/50 pointer-events-none">
+                        </div>
+
+                        <!-- Three Small Accent Circles Placed Separately Around the Ring -->
+                        <div class="absolute -inset-3 rounded-full pointer-events-none z-20" aria-hidden="true">
+                            <div class="absolute inset-0 -rotate-45">
+                                <span
+                                    class="absolute top-[2px] left-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-amber-500 border-2 border-white shadow-[0_2px_8px_rgba(245,158,11,0.55)]"></span>
+                            </div>
+                            <div class="absolute inset-0 rotate-[65deg]">
+                                <span
+                                    class="absolute top-[2px] left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-amber-400 border-2 border-white shadow-[0_2px_8px_rgba(245,158,11,0.45)]"></span>
+                            </div>
+                            <div class="absolute inset-0 -rotate-[155deg]">
+                                <span
+                                    class="absolute top-[2px] left-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-amber-500 border-2 border-white shadow-[0_2px_8px_rgba(245,158,11,0.55)]"></span>
+                            </div>
+                        </div>
+
+                        <!-- Circular Image Mask + Holographic Glass Sheen -->
+                        <div
+                            class="holo-sheen relative w-[calc(100%-8px)] h-[calc(100%-8px)] rounded-full overflow-hidden bg-white p-1.5 shadow-2xl">
+                            <img src="assets/img/Home_Production-Mill.jpg" alt="Advanced Extraction Machinery"
+                                class="w-full h-full object-cover object-center rounded-full img-hover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Process Content (Right) -->
+                <div class="col-span-3 lg:col-span-2 lg:pl-10 reveal">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="h-[2px] w-8 bg-black"></div>
+                        <h2 class="text-sm font-bold text-amber-600 tracking-[0.3em] uppercase">Production Mill</h2>
+                    </div>
+
+                    <h3 class="text-3xl md:text-4xl font-extrabold mb-8 text-black leading-tight">
+                        Advanced Automation.<br>
+                        <span class="font-light text-neutral-500">Zero Manual Contact.</span>
+                    </h3>
+
+                    <p class="text-neutral-600 text-lg leading-relaxed mb-10">
+                        Our milling facilities are equipped with German-engineered automated machinery and smart sensor
+                        networks. This enables us to maintain a fully hermetic, dust-free environment from sorting raw
+                        seeds to hermetically capping the packages.
+                    </p>
+
+                    <!-- Tech Feature Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div
+                            class="border border-neutral-200/80 rounded-2xl bg-neutral-50/70 p-5 hover:border-black hover:bg-white hover:shadow-lg transition-all duration-300">
+                            <i data-lucide="cpu" class="w-6 h-6 text-amber-600 mb-3"></i>
+                            <h4 class="font-bold text-neutral-900 text-base">PLC Automation</h4>
+                            <p class="text-sm text-neutral-500 mt-1">Smart Programmable Logic Controllers command seed
+                                sorting, heat monitoring, and packaging speed.</p>
+                        </div>
+
+                        <div
+                            class="border border-neutral-200/80 rounded-2xl bg-neutral-50/70 p-5 hover:border-black hover:bg-white hover:shadow-lg transition-all duration-300">
+                            <i data-lucide="droplets" class="w-6 h-6 text-amber-600 mb-3"></i>
+                            <h4 class="font-bold text-neutral-900 text-base">Triple Extraction</h4>
+                            <p class="text-sm text-neutral-500 mt-1">Our advanced mechanical pressing guarantees maximum
+                                retention of natural density, clarity, and minerals.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section (No Overlay, Smooth Parallax Scrolling) -->
+    <section class="relative overflow-hidden min-h-screen flex items-center justify-center py-24 bg-neutral-950">
+        <!-- Parallax Background Image (Existing Overlays Removed) -->
+        <div class="parallax-layer absolute inset-x-0 -top-[22%] h-[144%] z-0 bg-cover bg-center pointer-events-none"
+            data-parallax="0.28" style="background-image: url('assets/img/production.webp');"></div>
+        <div class="absolute inset-0 bg-black/90 pointer-events-none"></div>
+
+        <!-- Float Particles -->
+        <div class="particles absolute inset-0 z-10 pointer-events-none"></div>
+
+        <div class="relative z-20 max-w-[100rem] mx-auto px-6 lg:px-8 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
+                <!-- Left Details Header -->
+                <div
+                    class="reveal h-full flex flex-col justify-center rounded-[2rem] bg-black/40 backdrop-blur-sm p-8 md:p-12 border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="h-[2px] w-12 bg-amber-400"></div>
+                        <span
+                            class="uppercase tracking-[0.25em] text-sm font-semibold text-amber-300 drop-shadow-sm">Our
+                            Pillars</span>
+                    </div>
+
+                    <h2
+                        class="text-4xl md:text-5xl font-extrabold leading-tight text-white mb-8 drop-shadow-[0_3px_14px_rgba(0,0,0,0.65)]">
+                        Elevating Everyday Meals<br>
+                        <span class="font-light text-neutral-200">To Gourmet Standards.</span>
+                    </h2>
+
+                    <p
+                        class="text-neutral-100 text-lg leading-relaxed mb-8 max-w-lg drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
+                        For over three generations, Nataraj Oil Mills has championed nutritional transparency,
+                        consistent density, and delicious flavors. Every drops of our cooking oil reflects our legacy.
+                    </p>
+
+                    <div class="inline-flex items-center gap-4">
+                        <div
+                            class="oil-pulse flex-shrink-0 w-11 h-11 rounded-full border border-amber-400 bg-black/45 flex items-center justify-center">
+                            <i data-lucide="droplet" class="w-5 h-5 text-amber-300"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm uppercase tracking-[0.18em] text-neutral-200">Purity Level</p>
+                            <p class="text-md font-bold text-white">100% Certified Chemical-Free</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Frosted Glass Grid Container -->
+                <div class="reveal delay-200 flex">
+                    <div
+                        class="w-full h-full flex flex-col justify-center rounded-[2rem] p-8 md:p-12 bg-black/50 backdrop-blur-md border border-white/15 shadow-[0_30px_90px_rgba(0,0,0,0.65)] relative overflow-hidden">
+                        <div
+                            class="absolute -right-32 -top-32 w-64 h-64 bg-amber-500/10 rounded-full blur-[80px] pointer-events-none">
+                        </div>
+
+                        <h3 class="text-2xl font-bold text-white mb-8 flex items-center gap-3">
+                            <i data-lucide="star" class="w-5 h-5 text-amber-400"></i>
+                            <span>The Anjali Promise</span>
+                        </h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                            <!-- Feature 1 -->
+                            <div
+                                class="group/item relative border border-white/5 bg-white/[0.01] hover:bg-white/[0.03] rounded-2xl p-6 transition-all duration-300 hover:border-amber-500/30">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-4 transition-all duration-300 group-hover/item:scale-110">
+                                    <i data-lucide="shield-check" class="w-5 h-5 text-amber-400"></i>
+                                </div>
+                                <h4 class="text-white font-bold text-lg mb-2">Premium Quality</h4>
+                                <p class="text-sm text-neutral-400 leading-relaxed">Carefully extracted from high-purity
+                                    single-origin seeds without chemical adulteration.</p>
+                            </div>
+
+                            <!-- Feature 2 -->
+                            <div
+                                class="group/item relative border border-white/5 bg-white/[0.01] hover:bg-white/[0.03] rounded-2xl p-6 transition-all duration-300 hover:border-amber-500/30">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-4 transition-all duration-300 group-hover/item:scale-110">
+                                    <i data-lucide="leaf" class="w-5 h-5 text-amber-400"></i>
+                                </div>
+                                <h4 class="text-white font-bold text-lg mb-2">100% Natural</h4>
+                                <p class="text-sm text-neutral-400 leading-relaxed">No added colors, artificial
+                                    flavorings, or chemical preservatives — completely organic feel.</p>
+                            </div>
+
+                            <!-- Feature 3 -->
+                            <div
+                                class="group/item relative border border-white/5 bg-white/[0.01] hover:bg-white/[0.03] rounded-2xl p-6 transition-all duration-300 hover:border-amber-500/30">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-4 transition-all duration-300 group-hover/item:scale-110">
+                                    <i data-lucide="droplet" class="w-5 h-5 text-amber-400"></i>
+                                </div>
+                                <h4 class="text-white font-bold text-lg mb-2">Pure & Hygienic</h4>
+                                <p class="text-sm text-neutral-400 leading-relaxed">Processed in strict touch-free
+                                    packaging environment adhering directly to food safety codes.</p>
+                            </div>
+
+                            <!-- Feature 4 -->
+                            <div
+                                class="group/item relative border border-white/5 bg-white/[0.01] hover:bg-white/[0.03] rounded-2xl p-6 transition-all duration-300 hover:border-amber-500/30">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-4 transition-all duration-300 group-hover/item:scale-110">
+                                    <i data-lucide="users" class="w-5 h-5 text-amber-400"></i>
+                                </div>
+                                <h4 class="text-white font-bold text-lg mb-2">Trusted by Families</h4>
+                                <p class="text-sm text-neutral-400 leading-relaxed">The preferred premium ingredient
+                                    choice for millions of households globally since 1993.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Grid Section (Crisp High-Contrast White Layout) -->
+    <section id="brands" class="py-24 md:py-32 bg-[#fafafa] relative overflow-hidden">
+        <!-- Subtle Dotted Background Pattern -->
+        <div class="absolute inset-0 pointer-events-none"
+            style="background-image: radial-gradient(rgba(23, 23, 23, 0.16) 1.3px, transparent 1.3px); background-size: 22px 22px;">
+        </div>
+        <div
+            class="absolute top-0 left-[-10%] w-[500px] h-[500px] bg-gradient-to-br from-amber-100/30 to-transparent rounded-full blur-[120px] pointer-events-none">
+        </div>
+        <div
+            class="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-gradient-to-tl from-neutral-200/40 to-transparent rounded-full blur-[140px] pointer-events-none">
+        </div>
+
+        <!-- Top-Left Decorative Corner: Floating Golden Oil Drop & Heritage Seal -->
+        <div class="hidden md:block absolute top-6 left-4 lg:top-10 lg:left-10 xl:left-20 w-28 h-28 lg:w-40 lg:h-40 xl:w-48 xl:h-48 opacity-65 lg:opacity-95 pointer-events-none select-none z-[5]"
+            aria-hidden="true">
+            <div class="relative w-full h-full flex items-center justify-center">
+                <!-- Slowly Rotating Circular Heritage Seal -->
+                <svg class="brands-orbit-slow w-full h-full" viewBox="0 0 200 200" fill="none">
+                    <circle cx="100" cy="100" r="88" stroke="#d97706" stroke-opacity="0.22" stroke-width="1.2"
+                        stroke-dasharray="5 6" />
+                    <circle cx="100" cy="100" r="56" stroke="#171717" stroke-opacity="0.08" stroke-width="1" />
+                    <defs>
+                        <path id="brandsTopLeftArc"
+                            d="M 100,100 m -72,0 a 72,72 0 1,1 144,0 a 72,72 0 1,1 -144,0" />
+                    </defs>
+                    <text fill="#b45309" fill-opacity="0.65" font-size="10.5" font-weight="700" letter-spacing="4">
+                        <textPath href="#brandsTopLeftArc" startOffset="4%">• 100% PURE • EST. 1993 • NATURAL OILS </textPath>  
+                    </text>
+                </svg>
+
+                <!-- Expanding Amber Purity Ripple -->
+                <span
+                    class="brands-ripple absolute w-16 h-16 lg:w-20 lg:h-20 rounded-full border border-amber-500/45"></span>
+
+                <!-- Center Floating Glossy Oil Drop -->
+                <div class="brands-float absolute flex items-center justify-center">
+                    <svg class="w-10 h-14 lg:w-12 lg:h-16 drop-shadow-[0_10px_18px_rgba(217,119,6,0.28)]"
+                        viewBox="0 0 40 54" fill="none">
+                        <path
+                            d="M20 2C20 2 36 22.5 36 35C36 43.837 28.837 51 20 51C11.163 51 4 43.837 4 35C4 22.5 20 2 20 2Z"
+                            fill="url(#brandsDropGrad)" />
+                        <path d="M13.5 29.5C12.2 33.8 13.2 39 16.5 41.8" stroke="#fef9c3" stroke-width="2.4"
+                            stroke-linecap="round" opacity="0.9" />
+                        <defs>
+                            <linearGradient id="brandsDropGrad" x1="20" y1="2" x2="20" y2="51"
+                                gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#fde047" />
+                                <stop offset="0.5" stop-color="#f59e0b" />
+                                <stop offset="1" stop-color="#b45309" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top-Right Decorative Corner: Botanical Sesame Leaf Sprig & Dal Grains Seal -->
+        <div class="hidden md:block absolute top-6 right-4 lg:top-10 lg:right-10 xl:right-20 w-28 h-28 lg:w-40 lg:h-40 xl:w-48 xl:h-48 opacity-65 lg:opacity-95 pointer-events-none select-none z-[5]"
+            aria-hidden="true">
+            <div class="relative w-full h-full flex items-center justify-center">
+                <!-- Reverse-Rotating Outer Grain Seal -->
+                <svg class="brands-orbit-reverse w-full h-full" viewBox="0 0 200 200" fill="none">
+                    <circle cx="100" cy="100" r="88" stroke="#171717" stroke-opacity="0.12" stroke-width="1.2"
+                        stroke-dasharray="3 7" />
+                    <circle cx="100" cy="100" r="56" stroke="#d97706" stroke-opacity="0.2" stroke-width="1" />
+                    <defs>
+                        <path id="brandsTopRightArc"
+                            d="M 100,100 m -72,0 a 72,72 0 1,1 144,0 a 72,72 0 1,1 -144,0" />
+                    </defs>
+                    <text fill="#525252" fill-opacity="0.7" font-size="10.5" font-weight="700" letter-spacing="4">
+                        <textPath href="#brandsTopRightArc" startOffset="6%">• TRADITIONAL MILL • RICH PULSES </textPath>
+                    </text>
+                </svg>
+
+                <!-- Center Floating Botanical Sprig & Golden Seeds -->
+                <div class="brands-float-alt absolute flex items-center justify-center">
+                    <svg class="w-14 h-14 lg:w-16 lg:h-16 drop-shadow-[0_8px_16px_rgba(0,0,0,0.08)]"
+                        viewBox="0 0 64 64" fill="none">
+                        <!-- Stem -->
+                        <path d="M18 50C24 38 34 26 48 14" stroke="#b45309" stroke-width="2" stroke-linecap="round" />
+                        <!-- Botanical Leaves -->
+                        <path d="M29 36C21 35 17 29 19 22C26 22 31 28 29 36Z" fill="#f59e0b" fill-opacity="0.85" />
+                        <path d="M36 27C37 19 43 15 50 17C49 24 43 29 36 27Z" fill="#fbbf24" fill-opacity="0.9" />
+                        <path d="M26 42C33 43 39 40 42 34C36 31 29 35 26 42Z" fill="#d97706" fill-opacity="0.8" />
+                        <!-- Scattered Golden Sesame / Dal Grains -->
+                        <ellipse cx="18" cy="17" rx="3" ry="4.5" transform="rotate(-25 18 17)" fill="#f59e0b" />
+                        <ellipse cx="47" cy="43" rx="3" ry="4.2" transform="rotate(30 47 43)" fill="#d97706" />
+                        <circle cx="51" cy="31" r="2.5" fill="#fbbf24" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-[90rem] mx-auto px-6 lg:px-8 relative z-10">
+
+            <div class="flex flex-col items-center justify-center text-center mb-16 md:mb-20 max-w-3xl mx-auto reveal">
+                <div class="flex items-center justify-center gap-3 mb-5">
+                    <span class="h-px w-6 bg-amber-500/60"></span>
+                    <h2 class="text-xs font-black text-amber-700 tracking-[0.25em] uppercase">Our Collection</h2>
+                    <span class="h-px w-6 bg-amber-500/60"></span>
+                </div>
+                <h3 class="text-3xl md:text-5xl font-extrabold text-neutral-900 tracking-tight leading-[1.15] mb-6">
+                    Authentic Ingredients.<br>
+                    <span class="font-light text-neutral-400">Unwavering Consistency.</span>
+                </h3>
+                <p class="text-neutral-600 text-base md:text-lg leading-relaxed max-w-2xl">
+                    Our product ranges have won household dominance by ensuring strict standardization. Indulge in
+                    culinary ingredients meticulously crafted for gourmet demands and local flavors.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-7 reveal delay-150">
+
+                <div
+                    class="group flex flex-col justify-between bg-white border border-neutral-200/60 hover:border-amber-500/30 rounded-[2rem] p-4 lg:p-5 transition-all duration-500 ease-out hover:-translate-y-2 shadow-[0_6px_24px_rgba(0,0,0,0.02)] hover:shadow-[0_24px_55px_rgba(217,119,6,0.1)] will-change-transform">
+                    <div class="mb-4">
+                        <div
+                            class="group/img h-56 sm:h-64 lg:h-60 w-full mb-5 relative overflow-hidden rounded-2xl bg-gradient-to-b from-neutral-50 to-neutral-100/50 border border-neutral-100 flex items-center justify-center transition-all duration-500 hover:bg-amber-50/30 cursor-pointer">
+                            <div
+                                class="absolute w-48 h-48 bg-amber-500/10 rounded-full blur-2xl scale-75 group-hover:scale-125 transition-transform duration-700 ease-out">
+                            </div>
+                            <img src="assets/img/edible-oil.png" alt="Anjali Edible Cooking Oils Range"
+                                class="relative w-full h-auto object-contain transform scale-[1.08] group-hover:scale-[1.16] transition-transform duration-500 ease-out filter drop-shadow-[0_14px_24px_rgba(0,0,0,0.08)] group-hover:drop-shadow-[0_18px_28px_rgba(0,0,0,0.12)] bg-white">
+                            <p
+                                class="absolute inset-x-2.5 bottom-2.5 z-10 rounded-xl bg-white/95 backdrop-blur-md border border-amber-200/70 px-3.5 py-2.5 text-xs sm:text-[13px] text-neutral-700 leading-relaxed shadow-lg opacity-0 translate-y-3 group-hover/img:opacity-100 group-hover/img:translate-y-0 transition-all duration-300 ease-out pointer-events-none">
+                                High-density Gingelly, Groundnut, Sunflower, and Vegetable Oils packed with organic
+                                purity.</p>
+                        </div>
+
+                        <div class="flex items-center gap-2 mb-2 px-1">
+                            <span
+                                class="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-500/10 px-2.5 py-0.5 rounded-md">Core</span>
+                            <span class="text-xs font-medium text-neutral-400">Edible Oils</span>
+                        </div>
+                        <h4
+                            class="px-1 text-xl lg:text-2xl font-bold text-neutral-900 group-hover:text-amber-600 transition-colors duration-300">
+                            Premium Oils</h4>
+                    </div>
+
+                    <a href="products.html"
+                        class="inline-flex items-center gap-2 text-sm font-bold text-neutral-900 group-hover:text-amber-600 transition-colors duration-300 py-1 self-start">
+                        <span>Explore Range</span>
+                        <i data-lucide="arrow-right"
+                            class="w-4 h-4 transition-transform duration-300 cubic-bezier(0.34,1.56,0.64,1) group-hover:translate-x-1.5"></i>
+                    </a>
+                </div>
+
+                <div
+                    class="group flex flex-col justify-between bg-white border border-neutral-200/60 hover:border-amber-500/30 rounded-[2rem] p-4 lg:p-5 transition-all duration-500 ease-out hover:-translate-y-2 shadow-[0_6px_24px_rgba(0,0,0,0.02)] hover:shadow-[0_24px_55px_rgba(217,119,6,0.1)] will-change-transform">
+                    <div class="mb-4">
+                        <div
+                            class="group/img h-56 sm:h-64 lg:h-60 w-full mb-5 relative overflow-hidden rounded-2xl bg-gradient-to-b from-neutral-50 to-neutral-100/50 border border-neutral-100 flex items-center justify-center transition-all duration-500 hover:bg-amber-50/30 cursor-pointer">
+                            <div
+                                class="absolute w-48 h-48 bg-amber-500/10 rounded-full blur-2xl scale-75 group-hover:scale-125 transition-transform duration-700 ease-out">
+                            </div>
+                            <img src="assets/img/TIN.png" alt="Anjali Premium Oils Tin Packs"
+                                class="relative w-full h-auto object-contain transform scale-[1.08] group-hover:scale-[1.16] transition-transform duration-500 ease-out filter drop-shadow-[0_14px_24px_rgba(0,0,0,0.08)] group-hover:drop-shadow-[0_18px_28px_rgba(0,0,0,0.12)] bg-white">
+                            <p
+                                class="absolute inset-x-2.5 bottom-2.5 z-10 rounded-xl bg-white/95 backdrop-blur-md border border-amber-200/70 px-3.5 py-2.5 text-xs sm:text-[13px] text-neutral-700 leading-relaxed shadow-lg opacity-0 translate-y-3 group-hover/img:opacity-100 group-hover/img:translate-y-0 transition-all duration-300 ease-out pointer-events-none">
+                                Bulk storage and family culinary packs engineered to secure oil safety and rich shelf
+                                freshness.</p>
+                        </div>
+
+                        <div class="flex items-center gap-2 mb-2 px-1">
+                            <span
+                                class="text-[10px] font-black uppercase tracking-wider text-neutral-600 bg-neutral-100 px-2.5 py-0.5 rounded-md">Bulk</span>
+                            <span class="text-xs font-medium text-neutral-400">Commercial Packs</span>
+                        </div>
+                        <h4
+                            class="px-1 text-xl lg:text-2xl font-bold text-neutral-900 group-hover:text-amber-600 transition-colors duration-300">
+                            Premium Tins</h4>
+                    </div>
+
+                    <a href="products.html"
+                        class="inline-flex items-center gap-2 text-sm font-bold text-neutral-900 group-hover:text-amber-600 transition-colors duration-300 py-1 self-start">
+                        <span>Explore Range</span>
+                        <i data-lucide="arrow-right"
+                            class="w-4 h-4 transition-transform duration-300 cubic-bezier(0.34,1.56,0.64,1) group-hover:translate-x-1.5"></i>
+                    </a>
+                </div>
+
+                <div
+                    class="group flex flex-col justify-between bg-white border border-neutral-200/60 hover:border-amber-500/30 rounded-[2rem] p-4 lg:p-5 transition-all duration-500 ease-out hover:-translate-y-2 shadow-[0_6px_24px_rgba(0,0,0,0.02)] hover:shadow-[0_24px_55px_rgba(217,119,6,0.1)] will-change-transform">
+                    <div class="mb-4">
+                        <div
+                            class="group/img h-56 sm:h-64 lg:h-60 w-full mb-5 relative overflow-hidden rounded-2xl bg-gradient-to-b from-neutral-50 to-neutral-100/50 border border-neutral-100 flex items-center justify-center transition-all duration-500 hover:bg-amber-50/30 cursor-pointer">
+                            <div
+                                class="absolute w-48 h-48 bg-amber-500/10 rounded-full blur-2xl scale-75 group-hover:scale-125 transition-transform duration-700 ease-out">
+                            </div>
+                            <img src="assets/img/Dal.png" alt="Anjali Premium Tins"
+                                class="relative w-full h-auto object-contain transform scale-[1.22] group-hover:scale-[1.3] transition-transform duration-500 ease-out filter drop-shadow-[0_14px_24px_rgba(0,0,0,0.08)] group-hover:drop-shadow-[0_18px_28px_rgba(0,0,0,0.12)] bg-white">
+                            <p
+                                class="absolute inset-x-2.5 bottom-2.5 z-10 rounded-xl bg-white/95 backdrop-blur-md border border-amber-200/70 px-3.5 py-2.5 text-xs sm:text-[13px] text-neutral-700 leading-relaxed shadow-lg opacity-0 translate-y-3 group-hover/img:opacity-100 group-hover/img:translate-y-0 transition-all duration-300 ease-out pointer-events-none">
+                                High-quality urad dal, carefully selected for its rich nutritional value and exceptional
+                                taste.</p>
+                        </div>
+
+                        <div class="flex items-center gap-2 mb-2 px-1">
+                            <span
+                                class="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-500/10 px-2.5 py-0.5 rounded-md">Premium</span>
+                            <span class="text-xs font-medium text-neutral-400">Pulses Range</span>
+                        </div>
+                        <h4
+                            class="px-1 text-xl lg:text-2xl font-bold text-neutral-900 group-hover:text-amber-600 transition-colors duration-300">
+                            Urad Dall</h4>
+                    </div>
+
+                    <a href="products.html"
+                        class="inline-flex items-center gap-2 text-sm font-bold text-neutral-900 group-hover:text-amber-600 transition-colors duration-300 py-1 self-start">
+                        <span>Explore Range</span>
+                        <i data-lucide="arrow-right"
+                            class="w-4 h-4 transition-transform duration-300 cubic-bezier(0.34,1.56,0.64,1) group-hover:translate-x-1.5"></i>
+                    </a>
+                </div>
+
+                <div
+                    class="group flex flex-col justify-between bg-white border border-neutral-200/60 hover:border-amber-500/30 rounded-[2rem] p-4 lg:p-5 transition-all duration-500 ease-out hover:-translate-y-2 shadow-[0_6px_24px_rgba(0,0,0,0.02)] hover:shadow-[0_24px_55px_rgba(217,119,6,0.1)] will-change-transform">
+                    <div class="mb-4">
+                        <div
+                            class="group/img h-56 sm:h-64 lg:h-60 w-full mb-5 relative overflow-hidden rounded-2xl bg-gradient-to-b from-neutral-50 to-neutral-100/50 border border-neutral-100 flex items-center justify-center transition-all duration-500 hover:bg-amber-50/30 cursor-pointer">
+                            <div
+                                class="absolute w-48 h-48 bg-amber-500/10 rounded-full blur-2xl scale-75 group-hover:scale-125 transition-transform duration-700 ease-out">
+                            </div>
+                            <img src="assets/img/toor-dal.jpg" alt="Anjali Premium Pulses Range"
+                                class="relative w-full h-auto object-contain transform scale-[1.22] group-hover:scale-[1.3] transition-transform duration-500 ease-out filter drop-shadow-[0_14px_24px_rgba(0,0,0,0.08)] group-hover:drop-shadow-[0_18px_28px_rgba(0,0,0,0.12)]">
+                            <p
+                                class="absolute inset-x-2.5 bottom-2.5 z-10 rounded-xl bg-white/95 backdrop-blur-md border border-amber-200/70 px-3.5 py-2.5 text-xs sm:text-[13px] text-neutral-700 leading-relaxed shadow-lg opacity-0 translate-y-3 group-hover/img:opacity-100 group-hover/img:translate-y-0 transition-all duration-300 ease-out pointer-events-none">
+                                High-quality toor dal, carefully selected for its rich nutritional value and exceptional
+                                taste.</p>
+                        </div>
+
+                        <div class="flex items-center gap-2 mb-2 px-1">
+                            <span
+                                class="text-[10px] font-black uppercase tracking-wider text-neutral-600 bg-neutral-100 px-2.5 py-0.5 rounded-md">Essential</span>
+                            <span class="text-xs font-medium text-neutral-400">Pulses Range</span>
+                        </div>
+                        <h4
+                            class="px-1 text-xl lg:text-2xl font-bold text-neutral-900 group-hover:text-amber-600 transition-colors duration-300">
+                            Toor Dal</h4>
+                    </div>
+
+                    <a href="products.html"
+                        class="inline-flex items-center gap-2 text-sm font-bold text-neutral-900 group-hover:text-amber-600 transition-colors duration-300 py-1 self-start">
+                        <span>Explore Range</span>
+                        <i data-lucide="arrow-right"
+                            class="w-4 h-4 transition-transform duration-300 cubic-bezier(0.34,1.56,0.64,1) group-hover:translate-x-1.5"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Final CTA Section (Parallax Textured Banner with Lighter Overlay) -->
+    <section class="bg-white relative overflow-hidden pb-0">
+        <div class="reveal relative z-10">
+            <div
+                class=" p-12 md:p-20 text-center shadow-2xl relative overflow-hidden border border-black/10 bg-neutral-900">
+                <!-- Smooth Parallax Background Video -->
+                <div class="parallax-layer absolute inset-x-0 -top-[22%] h-[144%] pointer-events-none"
+                    data-parallax="0.22">
+                    <video autoplay loop muted playsinline preload="metadata" poster="assets/img/oilmill.jpg"
+                        class="w-full h-full object-cover">
+                        <source src="assets/img/make_this_animate_f4cac8cc.mp4" type="video/mp4">
+                    </video>
+                </div>
+
+                <!-- Reduced Opacity Scrim so Background Image Shines Through Clearly -->
+                <div
+                    class="absolute inset-0 bg-gradient-to-br from-black/65 via-black/65 to-black/65 pointer-events-none">
+                </div>
+
+                <!-- Glowing Orbs inside CTA -->
+                <div
+                    class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-amber-500/15 rounded-full blur-[70px] pointer-events-none">
+                </div>
+                <div
+                    class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-white/10 rounded-full blur-[70px] pointer-events-none">
+                </div>
+
+                <div class="relative z-10 max-w-3xl mx-auto">
+                    <p
+                        class="text-sm font-extrabold uppercase tracking-[0.3em] text-amber-300 mb-4 drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]">
+                        Join the Legacy</p>
+
+                    <h3
+                        class="text-3xl md:text-4xl font-extrabold text-white mb-3 leading-tight drop-shadow-[0_3px_14px_rgba(0,0,0,0.75)]">
+                        Bring Premium Quality to Your Kitchen.
+                    </h3>
+
+                    <p class="text-white text-lg leading-relaxed mb-12 drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]">
+                        Enjoy the rich taste and healthy goodness that millions of families have trusted since 1993.
+                        Choose Anjali — where traditional purity meets modern food excellence.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                        <a href="shoping.html"
+                            class="w-full sm:w-auto px-8 py-4 bg-white text-black rounded-full font-bold hover:bg-neutral-200 transition-all duration-300 shadow-xl hover:-translate-y-0.5 flex items-center justify-center gap-2 group">
+                            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                            <span>Buy Online Now</span>
+                        </a>
+                        <a href="contact.html"
+                            class="w-full sm:w-auto px-8 py-4 bg-black/45 text-white border border-white/25 rounded-full font-bold hover:bg-black/65 transition-all duration-300 backdrop-blur-md flex items-center justify-center gap-2">
+                            <i data-lucide="phone-call" class="w-4 h-4 text-amber-400"></i>
+                            <span>Bulk Enquiries</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Component Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scroll Reveal Logic and Lucide Icons Instantiation -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Instantiating Lucide Icons
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+
+            // Scroll Reveal Animation Setup
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach((element) => {
+                observer.observe(element);
+            });
+
+            // Lightweight GPU Parallax & Scroll-Synchronized Right-to-Left Image Slide
+            const parallaxLayers = Array.from(document.querySelectorAll('[data-parallax]'));
+            const scrollSlideEls = Array.from(document.querySelectorAll('[data-scroll-slide]'));
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if ((parallaxLayers.length || scrollSlideEls.length) && !prefersReducedMotion) {
+                let ticking = false;
+                const updateScrollEffects = () => {
+                    const vh = window.innerHeight;
+
+                    parallaxLayers.forEach((layer) => {
+                        const parent = layer.parentElement;
+                        if (!parent) return;
+                        const rect = parent.getBoundingClientRect();
+                        if (rect.bottom < -120 || rect.top > vh + 120) return;
+                        const speed = parseFloat(layer.dataset.parallax || '0.25');
+                        const centerOffset = rect.top + rect.height / 2 - vh / 2;
+                        const translateY = -centerOffset * speed;
+                        layer.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) scale(1.08)`;
+                    });
+
+                    scrollSlideEls.forEach((el) => {
+                        const rect = el.getBoundingClientRect();
+                        // Progress 0 as top enters bottom of viewport, 1 once settled at ~35% from top
+                        const startY = vh * 0.96;
+                        const endY = vh * 0.34;
+                        const rawProgress = (startY - rect.top) / (startY - endY);
+                        const clamped = Math.max(0, Math.min(1, rawProgress));
+                        const eased = 1 - Math.pow(1 - clamped, 3);
+                        const offsetX = (1 - eased) * 140;
+                        el.style.transform = `translate3d(${offsetX.toFixed(2)}px, 0, 0)`;
+                        el.style.opacity = (0.15 + eased * 0.85).toFixed(3);
+                    });
+
+                    ticking = false;
+                };
+
+                window.addEventListener('scroll', () => {
+                    if (!ticking) {
+                        window.requestAnimationFrame(updateScrollEffects);
+                        ticking = true;
+                    }
+                }, { passive: true });
+                window.addEventListener('resize', updateScrollEffects, { passive: true });
+                updateScrollEffects();
+            } else {
+                scrollSlideEls.forEach((el) => {
+                    el.style.transform = 'translate3d(0, 0, 0)';
+                    el.style.opacity = '1';
+                });
+            }
+        });
+    </script>
+    <script src="components.js"></script>
+</body>
+
+</html>
