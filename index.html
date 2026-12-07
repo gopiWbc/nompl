@@ -220,20 +220,19 @@
             transform: scale(1.04);
         }
 
-        /* Hero Dark Heritage Animations */
-        @keyframes heroKenBurns {
-            0% {
-                transform: scale(1) translate3d(0, 0, 0);
-            }
-
-            100% {
-                transform: scale(1.05) translate3d(-0.8%, -0.4%, 0);
-            }
+        /* Warm treatment keeps the moving factory footage behind the hero copy. */
+        .hero-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 55%;
+            filter: saturate(0.85) sepia(0.12) brightness(0.82);
         }
 
-        .hero-bg-kenburns {
-            animation: heroKenBurns 22s ease-in-out infinite alternate;
-            will-change: transform;
+        .hero-video-scrim {
+            background:
+                linear-gradient(90deg, rgba(19, 14, 9, 0.78) 0%, rgba(22, 16, 10, 0.58) 45%, rgba(22, 16, 10, 0.28) 100%),
+                linear-gradient(0deg, rgba(13, 10, 8, 0.84) 0%, transparent 42%, rgba(13, 10, 8, 0.32) 100%);
         }
 
         @keyframes swooshReveal {
@@ -491,7 +490,6 @@
 
         @media (prefers-reduced-motion: reduce) {
 
-            .hero-bg-kenburns,
             .hero-swoosh-draw,
             .hero-spark,
             .hero-btn-shine::after,
@@ -513,6 +511,10 @@
             .parallax-layer {
                 transform: none !important;
             }
+
+            .hero-video {
+                display: none;
+            }
         }
     </style>
 </head>
@@ -522,19 +524,19 @@
     <!-- Navigation Placeholder -->
     <div id="header-placeholder"></div>
 
-    <!-- Hero Section (Dark Gradient Overlay over Heritage Ink Sketch) -->
+    <!-- Hero Section -->
     <section
         class="relative min-h-[540px] md:min-h-[640px] lg:min-h-screen flex flex-col justify-between pt-28 pb-6 sm:pt-32 lg:pt-36 lg:pb-10 overflow-hidden bg-[#111111] border-b border-white/10">
-        <!-- Background Image: Nataraj Oil Mill Architectural Sketch -->
-        <div class="hero-bg-kenburns absolute inset-0 bg-cover bg-center lg:bg-[position:center_55%] bg-no-repeat"
-            style="background-image: url('assets/img/Nataraj-Oil-Mill-Sketch-with-Sesame-Jar.jpg'); margin-top: 60px;">
-            <!-- <div class="hero-bg-kenburns absolute inset-0 bg-cover bg-center lg:bg-[position:center_55%] bg-no-repeat" style="background-image: url('assets/img/Nataraj-Oil-Mill-Sketch-with-Sesame-Jar.webp'); margin-top: 60px;"> -->
+        <!-- The image remains visible while the video loads and when motion is reduced. -->
+        <div class="absolute inset-0 bg-cover bg-center pointer-events-none"
+            style="background-image: url('assets/img/Nataraj-Oil-Mill-Sketch-with-Sesame-Jar.jpg');">
+            <video class="hero-video" autoplay muted loop playsinline preload="metadata"
+                poster="assets/img/Nataraj-Oil-Mill-Sketch-with-Sesame-Jar.jpg" aria-hidden="true">
+                <source src="assets/video/Nataraj-Oil-Mills-Video.mp4" type="video/mp4">
+            </video>
         </div>
 
-        <!-- Dark Black Gradient Overlay (Bottom to Top) -->
-        <div
-            class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 via-[50%] to-black/40 pointer-events-none">
-        </div>
+        <div class="hero-video-scrim absolute inset-0 pointer-events-none"></div>
 
         <div class="relative z-10 max-w-[90rem] mx-auto px-5 sm:px-6 lg:px-8 w-full my-auto mb-0">
             <!-- Top Row: Left Heritage Copy & Right Golden-Framed Product Showcase -->
