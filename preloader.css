@@ -1,0 +1,57 @@
+/* The logo artwork is 255 × 100, with the leaf in the first 31%. */
+html.brand-intro {
+    --intro-width: min(68vw, 255px);
+    --intro-ease: cubic-bezier(.65, 0, .2, 1);
+}
+
+.brand-intro::before,
+.brand-intro::after {
+    content: "";
+    position: fixed;
+    z-index: 10000;
+}
+
+.brand-intro::before {
+    inset: 0;
+    background:
+        radial-gradient(circle, transparent 0 22vmin, #d9770612 22.1vmin, transparent 22.3vmin),
+        radial-gradient(circle, transparent 0 30vmin, #d977060c 30.1vmin, transparent 30.3vmin),
+        radial-gradient(circle, #fff 12%, #fffaf1 80%);
+    transition: opacity .48s ease-in-out;
+}
+
+.brand-intro::after {
+    z-index: 10001;
+    top: 50%;
+    left: 50%;
+    width: var(--intro-width);
+    aspect-ratio: 255 / 100;
+    background: url("assets/img/nompl-www-logo.png") center / contain no-repeat;
+    transform: translate(-50%, -50%);
+    transition: transform .58s var(--intro-ease), opacity .35s ease;
+    pointer-events: none;
+}
+
+@keyframes brand-unfold {
+    0%   { clip-path: inset(100% 69% 0 0); transform: translate(-17%, -42%) scale(.92); }
+    40%  { clip-path: inset(0 69% 0 0); transform: translate(-17%, -50%); }
+    100% { clip-path: inset(0); transform: translate(-50%, -50%); }
+}
+
+.brand-intro:not(.intro-ready)::after { opacity: 0; }
+.brand-intro.intro-ready:not(.intro-exit)::after {
+    animation: brand-unfold .85s cubic-bezier(.32, .04, .22, 1);
+}
+
+.brand-intro #header-placeholder nav img { visibility: hidden; }
+.brand-intro:not(.intro-exit) #hero-layer .enter { animation-play-state: paused; }
+.brand-intro.intro-exit::before { opacity: 0; pointer-events: none; }
+.brand-intro.intro-exit::after {
+    transform: translate(-50%, -50%) translate(var(--intro-x), var(--intro-y)) scale(var(--intro-scale));
+}
+.brand-intro.intro-fade::after { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+    .brand-intro::before, .brand-intro::after { display: none; }
+    .brand-intro #header-placeholder nav img { visibility: visible; }
+}

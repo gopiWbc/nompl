@@ -117,11 +117,24 @@ function layout() {
     W = stage.clientWidth; H = stage.clientHeight;
     renderer.setSize(W, H, false);
     camera.left = 0; camera.right = W; camera.top = 0; camera.bottom = -H; camera.updateProjectionMatrix();
-    const desk = innerWidth >= 1024;
     const centerY = (96 + H) / 2;
-    L = desk
-        ? { hero: { x: W * .70, y: centerY - 18, s: Math.min((H - 96) * .48, W * .25) }, scene: { x: W * .5, y: centerY, s: Math.min((H - 96) * .59, W * (W < 1280 ? .29 : .34)) } }
-        : { hero: { x: W * .5, y: 96 + (H - 96) * .28, s: Math.min((H - 96) * .28, W * .48) }, scene: { x: W * .5, y: 96 + (H - 96) * .34, s: Math.min((H - 96) * .36, W * .8) } };
+    const styles = getComputedStyle(stage);
+    const nav = parseFloat(styles.getPropertyValue('--nav-height'));
+    if (!nav) {
+        L = {
+            hero: { x: W * .70, y: centerY - 18, s: Math.min((H - 96) * .48, W * .25) },
+            scene: { x: W * .5, y: centerY, s: Math.min((H - 96) * .59, W * (W < 1280 ? .29 : .34)) }
+        };
+    } else {
+        // Fit the stack and its caption between the navbar and the actual wrapped copy.
+        const wide = styles.getPropertyValue('--side-by-side').trim() === '1';
+        const room = (wide ? H : heroLayer.firstElementChild.offsetTop) - nav - $('fan-meta').offsetHeight - 12;
+        const sceneRoom = (wide ? H - 36 : infoLayer.firstElementChild.offsetTop) - nav;
+        L = {
+            hero: { x: W * (wide ? .775 : .5), y: nav + room / 2, s: Math.max(1, Math.min(room * .87, W * (wide ? .31 : .69))) },
+            scene: { x: W * (wide ? .74 : .5), y: nav + sceneRoom / 2, s: Math.max(1, Math.min(sceneRoom * .85, W * (wide ? .4 : .86))) }
+        };
+    }
     const hs = L.hero.s;
     Object.assign(fanWrap.style, { left: (L.hero.x - hs / 2) + 'px', top: (L.hero.y - hs / 2) + 'px', width: hs + 'px', height: hs + 'px' });
     Object.assign(fanGlow.style, { left: (-0.45 * hs) + 'px', top: (-0.45 * hs) + 'px', width: (1.9 * hs) + 'px', height: (1.9 * hs) + 'px' });
@@ -173,6 +186,7 @@ function applySlots(skip = null) {
     fanGlow.style.backgroundColor = PRODUCTS[front].col[0];
     fdots.forEach((d, j) => { d.className = 'h-1.5 rounded-full transition-all duration-300 ' + (j === front ? 'w-5 bg-white' : 'w-1.5 bg-white/45 hover:bg-white/80'); });
     const nameEl = $('fan-name');
+    if (nameEl.textContent === PRODUCTS[front].name && !nameEl.classList.contains('swap')) return;
     if (!nameEl.textContent) { nameEl.textContent = PRODUCTS[front].name; return; }
     nameEl.classList.add('swap');
     clearTimeout(captionTimer);
@@ -261,6 +275,12 @@ let p = targetP();
 const clock = new THREE.Clock();
 let lastA = -2, lastB = -2, lastStart = -1;
 let sceneStartLocked = false, lastRenderedP = NaN, lastFly = -1;
+// Fonts, product titles and the mobile browser toolbar can change the space available.
+const reflow = new ResizeObserver(() => {
+    layout();
+    lastRenderedP = NaN;
+});
+[stage, heroLayer.firstElementChild, infoLayer.firstElementChild, $('fan-meta')].forEach(el => reflow.observe(el));
 restartAuto();
 
 function frame() {
