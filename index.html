@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
@@ -25,6 +25,10 @@
         rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="tailwind-config.js"></script>
+    <link rel="stylesheet" href="product-showcase.css">
+    <script type="importmap">
+        { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+    </script>
 
     <style>
         body {
@@ -301,6 +305,7 @@
 
         /* Top-Left Oil Drop Leak Animation (#quality) */
         @keyframes oilNeckSwell {
+
             0%,
             100% {
                 transform: scaleX(1) scaleY(0.55);
@@ -319,6 +324,7 @@
         }
 
         @keyframes oilDropFall {
+
             0%,
             18% {
                 transform: translate3d(0, -4px, 0) scale(0.35);
@@ -347,6 +353,7 @@
         }
 
         @keyframes oilSplashRipple {
+
             0%,
             76% {
                 transform: scale(0.2);
@@ -392,6 +399,7 @@
         }
 
         @keyframes holoSweep {
+
             0%,
             45% {
                 transform: translateX(-130%) rotate(15deg);
@@ -430,6 +438,7 @@
 
         /* Brands Section Corner Botanical & Oil Drop Decorations */
         @keyframes brandsFloat {
+
             0%,
             100% {
                 transform: translate3d(0, 0, 0);
@@ -441,6 +450,7 @@
         }
 
         @keyframes brandsFloatAlt {
+
             0%,
             100% {
                 transform: translate3d(0, 0, 0) rotate(0deg);
@@ -524,143 +534,158 @@
     <!-- Navigation Placeholder -->
     <div id="header-placeholder"></div>
 
-    <!-- Hero Section -->
-    <section
-        class="relative min-h-[540px] md:min-h-[640px] lg:min-h-screen flex flex-col justify-between pt-28 pb-6 sm:pt-32 lg:pt-36 lg:pb-10 overflow-hidden bg-[#111111] border-b border-white/10">
-        <!-- The image remains visible while the video loads and when motion is reduced. -->
-        <div class="absolute inset-0 bg-cover bg-center pointer-events-none"
-            style="background-image: url('assets/img/Nataraj-Oil-Mill-Sketch-with-Sesame-Jar.jpg');">
-            <video class="hero-video" autoplay muted loop playsinline preload="metadata"
-                poster="assets/img/Nataraj-Oil-Mill-Sketch-with-Sesame-Jar.jpg" aria-hidden="true">
-                <source src="assets/video/Nataraj-Oil-Mills-Video.mp4" type="video/mp4">
-            </video>
-        </div>
+    <!-- Scroll-driven product showcase -->
+    <section id="showcase" class="relative bg-[#111]" style="height: 100vh;">
+        <div id="stage" class="sticky top-0 h-screen w-full overflow-hidden">
 
-        <div class="hero-video-scrim absolute inset-0 pointer-events-none"></div>
+            <!-- 1. Video background continues through the product scenes. -->
+            <div class="absolute inset-0 bg-cover bg-center pointer-events-none"
+                style="background-image: url('assets/img/Nataraj-Oil-Mill-Sketch-with-Sesame-Jar.jpg');">
+                <video class="hero-video" autoplay muted loop playsinline preload="metadata"
+                    poster="assets/img/Nataraj-Oil-Mill-Sketch-with-Sesame-Jar.jpg" aria-hidden="true">
+                    <source src="assets/video/Nataraj-Oil-Mills-Video.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="hero-video-scrim absolute inset-0 pointer-events-none"></div>
 
-        <div class="relative z-10 max-w-[90rem] mx-auto px-5 sm:px-6 lg:px-8 w-full my-auto mb-0">
-            <!-- Top Row: Left Heritage Copy & Right Golden-Framed Product Showcase -->
-            <div class="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-8 lg:gap-12 items-center">
-                <!-- Hero Left -->
-                <div class="text-left flex flex-col items-start">
-                    <!-- Top Pill Badge with Golden Leaf (Hidden <= 767px Mobile) -->
-                    <div
-                        class="reveal hidden md:inline-flex items-center gap-2 rounded-full border border-[#fadb25]/65 bg-black/55 px-4 py-1.5 text-[11px] lg:text-xs font-bold uppercase tracking-[0.16em] text-[#faf6e8] mb-5 backdrop-blur-md shadow-sm">
-                        <svg class="w-3.5 h-3.5 text-[#fadb25] shrink-0" viewBox="0 0 24 24" fill="currentColor"
-                            aria-hidden="true">
-                            <path
-                                d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z" />
-                        </svg>
-                        <span>Established 1993</span>
-                        <span class="text-white/35">|</span>
-                        <span class="text-[#fadb25]">30+ Years of Trust</span>
-                    </div>
+            <!-- 2. Subtle pack-colour light over the neutral factory sketch -->
+            <div id="bg-base" class="absolute inset-0"></div>
+            <div id="bg-next" class="absolute inset-0"></div>
+            <!-- Neutral contrast keeps the sketch visible and the copy readable. -->
+            <div id="scene-contrast" class="absolute inset-0 pointer-events-none" style="opacity:0"></div>
+            <div id="ring1" class="drop-ring border-2 border-white/60" style="opacity:0"></div>
+            <div id="ring2" class="drop-ring border border-white/40" style="opacity:0"></div>
 
-                    <!-- Main Headline (Wraps on Mobile, Single Line sm-md, 3-Line Stack on Desktop lg+) -->
-                    <h1
-                        class="text-[1.5rem] sm:text-[1.6rem] md:text-[1.9rem] lg:text-[3rem] font-bold tracking-tight text-white mb-4 sm:mb-5 leading-[1.15] lg:leading-[1.08] whitespace-normal sm:whitespace-nowrap lg:whitespace-normal reveal delay-100 drop-shadow-[0_4px_16px_rgba(0,0,0,0.5)]">
-                        <span class="inline lg:block">Pure Tradition</span>
-                        <span class="inline lg:block text-[#fadb25]">Unmatched Purity </span>
-                        <!-- <span class="inline-flex items-center gap-2 sm:gap-2.5 lg:gap-3">
-                            <span>Purity.</span> -->
-                            <!-- <svg class="hero-swoosh-draw w-14 sm:w-16 md:w-20 lg:w-28 h-3 sm:h-3.5 text-[#fadb25] translate-y-1"
-                                viewBox="0 0 150 18" fill="none" aria-hidden="true">
-                                <path d="M2 15C44 5 104 3 148 7.5C105 6.8 48 9.2 2 17Z" fill="currentColor" />
-                            </svg> -->
-                        </span>
-                    </h1>
+            <!-- 3. Giant word behind product -->
+            <div id="word-a" class="big-word" style="opacity:0"></div>
+            <div id="word-b" class="big-word" style="opacity:0"></div>
 
-                    <!-- Subtitle with Vertical Gold Accent Line -->
-                    <p
-                        class="text-[13px] sm:text-sm md:text-[15px] lg:text-base text-neutral-200 font-normal leading-relaxed mb-6 sm:mb-7 pl-3.5 sm:pl-4 border-l-[3px] border-[#fadb25]/85 reveal delay-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]">
-                        Premium-grade cooking oils and wholesome dals, crafted with decades of heritage and perfected
-                        through advanced automation.
-                    </p>
+            <!-- 4. Product shadow + WebGL product (ripple transitions) -->
+            <div id="shadow" class="absolute pointer-events-none rounded-[50%]"
+                style="background: radial-gradient(closest-side, rgba(0,0,0,.45), rgba(0,0,0,0)); opacity:0"></div>
+            <canvas id="webgl" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
 
-                    <!-- CTA Buttons -->
-                    <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto reveal delay-300">
-                        <a href="shoping.html"
-                            class="hero-btn-shine relative overflow-hidden inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 bg-accent hover:bg-accent text-white rounded-full font-bold text-xs sm:text-sm lg:text-[15px] transition-all duration-300 shadow-[0_10px_28px_rgba(250,219,37,0.3)] hover:-translate-y-0.5 group">
-                            <i data-lucide="shopping-cart" class="w-3.5 h-3.5 sm:w-4 sm:h-4 relative z-10 text-white"></i>
-                            <span class="relative z-10 text-white">Shop Online</span>
-                            <i data-lucide="arrow-up-right"
-                                class="w-3.5 h-3.5 sm:w-4 sm:h-4 relative z-10 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
-                        </a>
-                        <a href="products.html"
-                            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 bg-black/55 hover:bg-black/75 text-white border border-white/60 hover:border-white rounded-full font-semibold text-xs sm:text-sm lg:text-[15px] transition-all duration-300 backdrop-blur-md shadow-[0_6px_18px_rgba(0,0,0,0.3)] hover:-translate-y-0.5 group">
-                            <i data-lucide="package" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white"></i>
-                            <span>Explore Products</span>
-                            <i data-lucide="arrow-right"
-                                class="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:translate-x-1 text-white"></i>
-                        </a>
-                    </div>
+            <!-- 4b. Hero fanned stack of packs (auto-cycles; scrolling hands the front pack to the colour scenes) -->
+            <div id="fan-wrap" class="absolute z-[11]">
+                <div id="fan-glow" class="absolute rounded-full pointer-events-none" style="opacity:.55"></div>
+                <div id="fan" class="absolute inset-0">
+                    <img src="assets/Product/anjali-gingelly-oil.png" alt="Anjali Gingelly Oil"
+                        class="w-full h-full object-contain">
                 </div>
-
-                <!-- Hero Right: Luminous Golden-Bordered Product Card (Hidden <= 767px, Below Text 768px-1023px, Right >= 1024px) -->
-                <div
-                    class="hidden md:block relative w-full max-w-[460px] md:mx-0 lg:ml-auto [perspective:1000px] reveal delay-200">
-                    <!-- Decorative Top-Right Spark Rays -->
-                    <svg class="hero-spark absolute -top-5 -right-5 w-8 h-8 text-[#fadb25] pointer-events-none z-20"
-                        viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                        <path d="M7 13L11 4M15 17L25 10M18 23L28 22" stroke="currentColor" stroke-width="2.4"
-                            stroke-linecap="round" />
-                    </svg>
-
-                    <div
-                        class="hero-visual-card relative rounded-2xl overflow-hidden border-2 border-[#fadb25]/90 bg-[#2a170a] shadow-[0_0_30px_rgba(250,219,37,0.3),0_24px_60px_rgba(0,0,0,0.65)] [transform-style:preserve-3d]">
-                        <img src="assets/img/Home_12.webp" alt="Anjali Premium Products Range"
-                            class="w-full h-auto object-cover block">
-                    </div>
+                <div id="fan-meta"
+                    class="absolute left-1/2 -translate-x-1/2 flex flex-col items-center gap-2.5 whitespace-nowrap">
+                    <span id="fan-name"
+                        class="swap-el text-white text-xs md:text-sm font-semibold px-3.5 py-1.5 rounded-full bg-black/45 border border-white/20 backdrop-blur-md"></span>
+                    <div id="fan-dots" class="flex items-center gap-1.5"></div>
                 </div>
             </div>
-        </div>
 
-        <!-- Bottom Feature Strip (Dark Translucent Styling matching Reference) -->
-        <div class="relative z-10 max-w-[90rem] mx-auto px-5 sm:px-6 lg:px-8 w-full mt-8 sm:mt-10 reveal delay-300">
-            <div class="max-w-4xl grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-0 md:divide-x md:divide-white/25">
-                <!-- Feature 1 -->
-                <div class="flex items-center gap-3 sm:gap-3.5 md:pr-6 group">
-                    <div
-                        class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-[#fadb25]/70 bg-black/50 backdrop-blur-sm flex items-center justify-center shrink-0 text-[#fadb25] group-hover:bg-[#fadb25]/15 transition-colors duration-300">
-                        <i data-lucide="leaf" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-white font-bold text-xs sm:text-sm leading-snug drop-shadow-sm">Premium Quality
-                        </h3>
-                        <p class="text-neutral-200/90 text-[11px] sm:text-xs mt-0.5 drop-shadow-sm">Carefully Selected
-                            Ingredients</p>
-                    </div>
-                </div>
-
-                <!-- Feature 2 -->
-                <div class="flex items-center gap-3 sm:gap-3.5 md:px-6 group">
-                    <div
-                        class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-[#fadb25]/70 bg-black/50 backdrop-blur-sm flex items-center justify-center shrink-0 text-[#fadb25] group-hover:bg-[#fadb25]/15 transition-colors duration-300">
-                        <i data-lucide="wheat" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-white font-bold text-xs sm:text-sm leading-snug drop-shadow-sm">Wholesome
-                            Goodness</h3>
-                        <p class="text-neutral-200/90 text-[11px] sm:text-xs mt-0.5 drop-shadow-sm">Quality Oils &amp;
-                            Dals</p>
-                    </div>
-                </div>
-
-                <!-- Feature 3 -->
-                <div class="flex items-center gap-3 sm:gap-3.5 md:pl-6 group">
-                    <div
-                        class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-[#fadb25]/70 bg-black/50 backdrop-blur-sm flex items-center justify-center shrink-0 text-[#fadb25] group-hover:bg-[#fadb25]/15 transition-colors duration-300">
-                        <i data-lucide="settings"
-                            class="w-4 h-4 sm:w-5 sm:h-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-white font-bold text-xs sm:text-sm leading-snug drop-shadow-sm">Modern
-                            Technology</h3>
-                        <p class="text-neutral-200/90 text-[11px] sm:text-xs mt-0.5 drop-shadow-sm">Advanced Automation
+            <!-- 5a. Hero copy -->
+            <div id="hero-layer"
+                class="absolute inset-0 z-10 flex flex-col justify-end lg:justify-between pt-28 pb-8 sm:pt-32 lg:pt-36 lg:pb-10 pointer-events-none">
+                <div class="max-w-[90rem] mx-auto px-5 sm:px-6 lg:px-8 w-full lg:my-auto lg:mb-0">
+                    <div class="max-w-xl pointer-events-auto">
+                        <div
+                            class="enter hidden md:inline-flex items-center gap-2 rounded-full border border-[#d97706]/65 bg-black/55 px-4 py-1.5 text-[11px] lg:text-xs font-bold uppercase tracking-[0.16em] text-[#faf6e8] mb-5 backdrop-blur-md">
+                            <span>Established 1993</span><span class="text-white/35">|</span><span
+                                class="text-[#f4b85a]">30+ Years of Trust</span>
+                        </div>
+                        <h1
+                            class="enter d1 text-[1.9rem] md:text-[2.4rem] lg:text-[3rem] font-bold tracking-tight text-white mb-5 leading-[1.08] drop-shadow-[0_4px_16px_rgba(0,0,0,0.5)]">
+                            <span class="block">Pure Tradition</span><span class="block text-[#f4b85a]">Unmatched
+                                Purity</span>
+                        </h1>
+                        <p
+                            class="enter d2 text-sm md:text-[15px] lg:text-base text-neutral-200 leading-relaxed mb-7 pl-4 border-l-[3px] border-[#d97706]/85">
+                            Premium-grade cooking oils and wholesome dals, crafted with decades of heritage and
+                            perfected through advanced automation.
                         </p>
+                        <div class="enter d3 flex flex-col sm:flex-row gap-3">
+                            <a href="shoping.html"
+                                class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-accent hover:bg-accent-dark text-white rounded-full font-bold text-sm lg:text-[15px] shadow-[0_10px_28px_rgba(217,119,6,0.28)] hover:-translate-y-0.5 transition">
+                                <i data-lucide="shopping-cart" class="w-4 h-4"></i><span>Shop Online</span>
+                            </a>
+                            <a href="products.html" data-goto="0"
+                                class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-black/55 hover:bg-black/75 text-white border border-white/60 rounded-full font-semibold text-sm lg:text-[15px] backdrop-blur-md hover:-translate-y-0.5 transition">
+                                <span>Explore Products</span><i data-lucide="arrow-down" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden md:block max-w-[90rem] mx-auto px-5 sm:px-6 lg:px-8 w-full mt-10 enter d3">
+                    <div class="max-w-4xl grid grid-cols-3 divide-x divide-white/25">
+                        <div class="flex items-center gap-3.5 pr-6">
+                            <div
+                                class="w-10 h-10 rounded-xl border border-[#d97706]/70 bg-black/50 flex items-center justify-center text-[#f4b85a]">
+                                <i data-lucide="leaf" class="w-5 h-5"></i></div>
+                            <div>
+                                <h3 class="text-white font-bold text-sm">Premium Quality</h3>
+                                <p class="text-neutral-200/90 text-xs mt-0.5">Carefully Selected Ingredients</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3.5 px-6">
+                            <div
+                                class="w-10 h-10 rounded-xl border border-[#d97706]/70 bg-black/50 flex items-center justify-center text-[#f4b85a]">
+                                <i data-lucide="wheat" class="w-5 h-5"></i></div>
+                            <div>
+                                <h3 class="text-white font-bold text-sm">Wholesome Goodness</h3>
+                                <p class="text-neutral-200/90 text-xs mt-0.5">Quality Oils &amp; Dals</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3.5 pl-6">
+                            <div
+                                class="w-10 h-10 rounded-xl border border-[#d97706]/70 bg-black/50 flex items-center justify-center text-[#f4b85a]">
+                                <i data-lucide="settings" class="w-5 h-5"></i></div>
+                            <div>
+                                <h3 class="text-white font-bold text-sm">Modern Technology</h3>
+                                <p class="text-neutral-200/90 text-xs mt-0.5">Advanced Automation</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
+
+            <!-- 5b. Product info: left = identity, right = details (stacked below the pack on small screens) -->
+            <div id="info-layer" class="absolute inset-0 z-10 pointer-events-none" style="opacity:0">
+                <div
+                    class="absolute left-5 right-5 bottom-20 lg:bottom-auto lg:right-auto lg:left-[6%] lg:max-w-[17rem] xl:max-w-[24rem]">
+                    <div class="swap-el" id="info-left">
+                        <div class="flex items-baseline gap-2 text-[#f4b85a] font-semibold">
+                            <span id="i-cat" class="text-[11px] tracking-[0.22em] uppercase font-bold"></span>
+                        </div>
+                        <h2 id="i-name"
+                            class="mt-3 lg:mt-5 text-2xl md:text-3xl xl:text-[2.6rem] font-bold text-white leading-[1.1] drop-shadow-[0_2px_12px_rgba(0,0,0,0.25)]">
+                        </h2>
+                        <p id="i-tamil" class="mt-2 text-white/85 text-base lg:text-lg font-medium"></p>
+                    </div>
+                </div>
+                <div class="hidden lg:block absolute right-[6%] max-w-[17rem] xl:max-w-[22rem] pointer-events-auto">
+                    <div class="swap-el" id="info-right">
+                        <p id="i-desc" class="text-white/90 text-[15px] leading-relaxed"></p>
+                        <div class="flex gap-3 mt-7">
+                            <a href="shoping.html"
+                                class="inline-flex items-center gap-2 px-6 py-3 bg-accent hover:bg-accent-dark text-white rounded-full font-bold text-sm hover:-translate-y-0.5 transition shadow-[0_10px_28px_rgba(217,119,6,0.28)]"><i
+                                    data-lucide="shopping-cart" class="w-4 h-4"></i>Buy Now</a>
+                            <a href="products.html"
+                                class="inline-flex items-center gap-2 px-6 py-3 bg-black/55 hover:bg-black/75 border border-white/60 text-white rounded-full font-semibold text-sm transition">Details<i
+                                    data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- mobile buttons -->
+                <div class="lg:hidden absolute left-5 right-5 bottom-6 flex gap-3 pointer-events-auto">
+                    <a href="shoping.html"
+                        class="flex-1 inline-flex justify-center items-center gap-2 px-5 py-3 bg-accent hover:bg-accent-dark text-white rounded-full font-bold text-sm">Buy
+                        Now</a>
+                    <a href="products.html"
+                        class="flex-1 inline-flex justify-center items-center gap-2 px-5 py-3 bg-black/55 border border-white/60 text-white rounded-full font-semibold text-sm">Details</a>
+                </div>
+            </div>
+
+            <!-- Progress segments -->
+            <div id="progress"
+                class="absolute z-20 left-1/2 -translate-x-1/2 bottom-8 flex gap-2 transition-opacity duration-500"
+                style="opacity:0;pointer-events:none"></div>
         </div>
     </section>
 
@@ -677,20 +702,20 @@
         <div
             class="absolute inset-0 bg-[radial-gradient(circle_at_20%_25%,rgba(245,158,11,0.08),transparent_45%)] pointer-events-none">
         </div>
-            <!-- Secondary Smaller Offset Drip -->
-            <div class="relative flex flex-col items-center w-5" style="--drip-dur: 4.4s; --drip-delay: 1.8s;">
-                <svg class="oil-leak-neck w-5 h-3.5 text-amber-400/90 drop-shadow-[0_2px_6px_rgba(245,158,11,0.45)]"
-                    viewBox="0 0 32 20" fill="none">
-                    <path d="M0 0H32C24 2 20 8 16 18C12 8 8 2 0 0Z" fill="url(#oilLeakGrad1)" />
-                </svg>
-                <svg class="oil-leak-drop -mt-1.5 w-3.5 h-5 drop-shadow-[0_0_8px_rgba(245,158,11,0.6)]"
-                    viewBox="0 0 24 34" fill="none">
-                    <path d="M12 1C12 1 22 14.5 22 22.5C22 28.299 17.523 33 12 33C6.477 33 2 28.299 2 22.5C2 14.5 12 1 12 1Z"
-                        fill="url(#oilDropGrad1)" />
-                </svg>
-                <span
-                    class="oil-leak-ripple absolute top-[188px] w-5 h-1.5 rounded-full border border-amber-300/65"></span>
-            </div>
+        <!-- Secondary Smaller Offset Drip -->
+        <div class="relative flex flex-col items-center w-5" style="--drip-dur: 4.4s; --drip-delay: 1.8s;">
+            <svg class="oil-leak-neck w-5 h-3.5 text-amber-400/90 drop-shadow-[0_2px_6px_rgba(245,158,11,0.45)]"
+                viewBox="0 0 32 20" fill="none">
+                <path d="M0 0H32C24 2 20 8 16 18C12 8 8 2 0 0Z" fill="url(#oilLeakGrad1)" />
+            </svg>
+            <svg class="oil-leak-drop -mt-1.5 w-3.5 h-5 drop-shadow-[0_0_8px_rgba(245,158,11,0.6)]" viewBox="0 0 24 34"
+                fill="none">
+                <path
+                    d="M12 1C12 1 22 14.5 22 22.5C22 28.299 17.523 33 12 33C6.477 33 2 28.299 2 22.5C2 14.5 12 1 12 1Z"
+                    fill="url(#oilDropGrad1)" />
+            </svg>
+            <span class="oil-leak-ripple absolute top-[188px] w-5 h-1.5 rounded-full border border-amber-300/65"></span>
+        </div>
         </div>
 
         <div class="max-w-[100rem] mx-auto px-6 lg:px-8 relative z-10">
@@ -1003,11 +1028,11 @@
                         stroke-dasharray="5 6" />
                     <circle cx="100" cy="100" r="56" stroke="#171717" stroke-opacity="0.08" stroke-width="1" />
                     <defs>
-                        <path id="brandsTopLeftArc"
-                            d="M 100,100 m -72,0 a 72,72 0 1,1 144,0 a 72,72 0 1,1 -144,0" />
+                        <path id="brandsTopLeftArc" d="M 100,100 m -72,0 a 72,72 0 1,1 144,0 a 72,72 0 1,1 -144,0" />
                     </defs>
                     <text fill="#b45309" fill-opacity="0.65" font-size="10.5" font-weight="700" letter-spacing="4">
-                        <textPath href="#brandsTopLeftArc" startOffset="4%">• 100% PURE • EST. 1993 • NATURAL OILS </textPath>  
+                        <textPath href="#brandsTopLeftArc" startOffset="4%">• 100% PURE • EST. 1993 • NATURAL OILS
+                        </textPath>
                     </text>
                 </svg>
 
@@ -1047,18 +1072,18 @@
                         stroke-dasharray="3 7" />
                     <circle cx="100" cy="100" r="56" stroke="#d97706" stroke-opacity="0.2" stroke-width="1" />
                     <defs>
-                        <path id="brandsTopRightArc"
-                            d="M 100,100 m -72,0 a 72,72 0 1,1 144,0 a 72,72 0 1,1 -144,0" />
+                        <path id="brandsTopRightArc" d="M 100,100 m -72,0 a 72,72 0 1,1 144,0 a 72,72 0 1,1 -144,0" />
                     </defs>
                     <text fill="#525252" fill-opacity="0.7" font-size="10.5" font-weight="700" letter-spacing="4">
-                        <textPath href="#brandsTopRightArc" startOffset="6%">• TRADITIONAL MILL • RICH PULSES </textPath>
+                        <textPath href="#brandsTopRightArc" startOffset="6%">• TRADITIONAL MILL • RICH PULSES
+                        </textPath>
                     </text>
                 </svg>
 
                 <!-- Center Floating Botanical Sprig & Golden Seeds -->
                 <div class="brands-float-alt absolute flex items-center justify-center">
-                    <svg class="w-14 h-14 lg:w-16 lg:h-16 drop-shadow-[0_8px_16px_rgba(0,0,0,0.08)]"
-                        viewBox="0 0 64 64" fill="none">
+                    <svg class="w-14 h-14 lg:w-16 lg:h-16 drop-shadow-[0_8px_16px_rgba(0,0,0,0.08)]" viewBox="0 0 64 64"
+                        fill="none">
                         <!-- Stem -->
                         <path d="M18 50C24 38 34 26 48 14" stroke="#b45309" stroke-width="2" stroke-linecap="round" />
                         <!-- Botanical Leaves -->
@@ -1377,6 +1402,9 @@
         });
     </script>
     <script src="components.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script type="module" src="product-showcase.js"></script>
 </body>
 
 </html>

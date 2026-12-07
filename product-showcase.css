@@ -1,0 +1,61 @@
+/* The pinned product sequence uses a short transition and defined scene stops. */
+.enter { opacity: 0; transform: translateY(22px); animation: showcaseEnter .9s cubic-bezier(.2,.8,.2,1) forwards; }
+.enter.d1 { animation-delay: .15s; }
+.enter.d2 { animation-delay: .3s; }
+.enter.d3 { animation-delay: .45s; }
+@keyframes showcaseEnter { to { opacity: 1; transform: none; } }
+#fan-wrap { left: 56%; top: 24%; width: min(34vw,430px); height: min(34vw,430px); }
+#hero-layer { justify-content: center; padding-top: 112px; padding-bottom: 88px; }
+#hero-layer > :first-child { margin-top: 0; margin-bottom: 0; }
+#hero-layer > :nth-child(2) { position: absolute; left: 0; right: 0; bottom: 32px; margin-top: 0; }
+#fan-meta { width: max-content; }
+#webgl { opacity: 0; }
+#scene-contrast { background: linear-gradient(90deg, rgba(25,18,12,.78), rgba(26,19,13,.68) 25%, rgba(26,20,15,.53) 50%, rgba(26,19,13,.68) 75%, rgba(25,18,12,.78)); }
+#info-left, #info-right { text-shadow: 0 2px 12px rgba(0,0,0,.3); }
+#info-layer > div:first-child { top: 19%; bottom: auto; }
+#info-layer > div:nth-child(2) { bottom: 14%; }
+/* Giant outlined product word behind the pack */
+.big-word {
+    position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap;
+    font-family: 'Montserrat', sans-serif; font-weight: 900; letter-spacing: -0.02em; line-height: 1;
+    font-size: min(14vw, 22vh); color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.46);
+    will-change: transform, opacity; pointer-events: none; user-select: none;
+}
+
+/* Oil-drop rings that ride the colour wash edge */
+.drop-ring { position: absolute; border-radius: 9999px; pointer-events: none; will-change: transform, opacity; }
+
+.swap-el { transition: opacity .3s ease, transform .3s ease; }
+.swap-el.swap { opacity: 0; transform: translateY(12px); }
+
+.seg { width: 24px; height: 24px; flex: none; border: 0; padding: 0; background: transparent; cursor: pointer; position: relative; }
+.seg::after { content: ''; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.5); transform: translate(-50%, -50%); transition: width .25s ease, height .25s ease, background-color .25s ease; }
+.seg.on::after { width: 10px; height: 10px; background: #f4b85a; }
+.seg:focus-visible { outline: 2px solid white; outline-offset: 5px; }
+
+/* Hero fanned stack */
+.fan-card { position: absolute; inset: 0; transform-origin: 50% 85%; cursor: pointer; will-change: transform;
+    transition: transform .85s cubic-bezier(.2,.8,.2,1), opacity .6s ease, filter .6s ease; }
+.fan-card .fly { position: absolute; inset: 0;
+    transform: translate(var(--fly-x, 0px), var(--fly-y, 0px)) scale(var(--fly-scale, 1));
+    opacity: var(--fly-opacity, 1); }
+.fan-card img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 16px 22px rgba(0,0,0,.4)); pointer-events: none; user-select: none; }
+.fan-card.leaving { transform: translate(75%, 6%) rotate(16deg) scale(.88) !important; opacity: 0 !important; }
+
+#fan-glow { transition: background-color .9s ease;
+    -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0,0,0,.45) 45%, transparent 100%);
+            mask-image: radial-gradient(closest-side, #000 0%, rgba(0,0,0,.45) 45%, transparent 100%); }
+
+
+@media (max-width: 1023px) {
+    #progress { bottom: 5.75rem; }
+    #fan-wrap { left: 26%; top: 16%; width: 48vw; height: 48vw; }
+    #hero-layer { justify-content: flex-end; padding-top: 112px; padding-bottom: 32px; }
+    #scene-contrast { background: linear-gradient(0deg, rgba(25,18,12,.85), rgba(26,19,13,.55) 45%, rgba(25,18,12,.65)); }
+    #info-layer > div:first-child { top: auto; bottom: 20%; }
+    .big-word { -webkit-text-stroke-color: rgba(255,255,255,.28); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .enter { animation: none; opacity: 1; transform: none; }
+    .fan-card, .swap-el { transition: none; }
+}
